@@ -43,13 +43,15 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 > Claude le explica, a demanda y en su idioma, qué es su enfermedad y qué cambia en su vida: qué puede hacer, qué no, y qué cuidados necesita. No es un chat donde tenga que saber preguntar — son botones. Porque alguien que acaba de recibir un diagnóstico no sabe qué preguntar.
 
 **Paso 3 — Se organiza.**
-> Sube la foto de su diagnóstico o de los documentos que le dio el equipo de salud. **Claude los lee**, entiende qué tiene indicado y arma su calendario de controles.
+> Le decimos qué apoyos le corresponden por tener esta condición, y **qué papeles le van a pedir en cada uno**: la cédula por ambos lados, la receta vigente, el comprobante de inscripción. Una sola lista, sin repetirse, para que junte todo una vez.
 >
-> Desde ahí coordinamos hora con especialistas, públicos y privados. Y le mandamos recordatorios por donde él quiera: SMS, correo, WhatsApp o Telegram.
->
-> Porque la continuidad no se rompe por falta de ganas. Se rompe porque nadie le avisó.
+> Porque la continuidad no se rompe por falta de ganas. Se rompe porque nadie le avisó qué tenía que llevar.
 
-**Nota de entrega:** demo en vivo en el paso 3. Que se vea a Claude leyendo un documento y devolviendo un calendario. Es el momento más fuerte y el que prueba que Claude es el motor.
+**Nota de entrega:** demo en vivo en el paso 2. Que se vea a Claude escribiendo en streaming, y que se vea el botón que no aparece —el filtro de alarma— cuando se explica el guardarraíl. Es lo que corre hoy y prueba que Claude es el motor.
+
+> 🔵 **Si A3 sale "go"** (Claude leyendo un documento subido), acá vuelve esta frase y la nota de entrega cambia al paso 3:
+> *"Sube la foto de los documentos que le dio el equipo de salud. Claude los lee, y él confirma campo por campo antes de que eso se convierta en su calendario."*
+> No se dice en el escenario mientras no corra en vivo.
 
 ---
 
@@ -62,7 +64,7 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 
 **Nivel 2 — ¿Van al control?** ← *la que prueba la tesis*
 > **Asistencia al primer control post-diagnóstico.** Esa es nuestra métrica norte.
-> El PSCV exige control al menos cada 3 meses. Medimos asistencia a los 3 y a los 6 meses, contra la línea base del mismo centro.
+> Medimos asistencia a los 3 y a los 6 meses, contra la línea base del mismo centro.
 
 **Nivel 3 — ¿Se descompensan menos?**
 > Cobertura efectiva — el porcentaje de pacientes compensados. Es el indicador que el propio MINSAL ya usa y al que ya asocia incentivos.
@@ -74,7 +76,7 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 
 ### 2:40 – 3:00 · Cierre
 
-> Chile llega al 2035 con 20% de su población sobre 60 años. No vamos a construir los hospitales que eso necesita.
+> Chile envejece más rápido de lo que construye hospitales. No vamos a construir los que ese envejecimiento necesita.
 >
 > Lo que sí podemos hacer es que la gente que ya está diagnosticada **no llegue a necesitarlos**.
 >
@@ -92,9 +94,10 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 |---|---|---|
 | Tasa de escaneo | Escaneos / diagnósticos entregados | Si el QR no se escanea, no hay producto |
 | Completitud del flujo | Llega al paso 3 / total de ingresos | Mide si los pasos 1–2 retienen |
-| Carga de documento | Sube al menos un documento / llega al paso 3 | Es la barrera más alta del flujo |
+| Papeles marcados | Marca al menos un papel / llega al paso 3 | Proxy de intención de ir: junta lo que le van a pedir |
 | **Inscripción a recordatorios** | Elige al menos un canal / total | **Predictor directo del nivel 2.** Sin canal no hay acompañamiento |
-| Mix de canal | Distribución SMS / correo / WhatsApp / Telegram | Define dónde invertir después |
+
+> El "mix de canal" (SMS / WhatsApp / Telegram) sale de la tabla: hoy el producto es web y **C1 ya decidió** que así se demuestra. Vuelve cuando exista un canal saliente operativo. "Carga de documento" vuelve solo si **A3** sale "go".
 
 ### Nivel 2 — Continuidad *(prueba de la tesis)*
 
@@ -102,7 +105,7 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 |---|---|---|
 | **Asistencia al primer control** ⭐ | Asiste al primer control post-diagnóstico / total | **Métrica norte.** Es el eslabón donde la cadena se rompe hoy |
 | Tiempo diagnóstico → primer control | Días transcurridos | Mide oportunidad, no solo ocurrencia |
-| Adherencia a 3 y 6 meses | Asistencia sostenida | El PSCV exige control mínimo cada 3 meses |
+| Adherencia a 3 y 6 meses | Asistencia sostenida | El PSCV fija la frecuencia **según riesgo cardiovascular**: cada 3 meses es el caso de riesgo alto, no la regla general |
 | Tasa de abandono | Deja de asistir tras el primer control | Distingue enganche de continuidad real |
 
 ### Nivel 3 — Impacto sistémico
@@ -127,21 +130,21 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 
 ## Preguntas del jurado — respuestas preparadas
 
-### "¿Y la privacidad? Están subiendo documentos médicos."
+### "¿Y la privacidad?"
 
-> La demo corre **con documentos sintéticos**, no con pacientes reales.
+> No pedimos nombre, ni RUT, ni edad, ni teléfono. **No hay un solo campo de texto en todo el sitio**: el paciente avanza tocando botones, y esa es la razón — sin teclado no hay por dónde entre un dato personal.
 >
-> En producción esto opera con consentimiento expreso, que es lo que exige la Ley 19.628 para datos de salud, y bajo el estándar de la 21.719 que entra en vigencia en diciembre. El documento se procesa para extraer el plan de controles; no construimos una base de datos de pacientes.
+> No hay cuenta y no hay base de datos de pacientes. Lo único que se recuerda es la condición que eligió y en qué bloque va, vive en la memoria de su navegador, y hay un botón en el pie de cada pantalla que lo borra.
 >
-> El canal de recordatorio es lo único que persiste, y lo entrega el paciente para ese fin específico.
+> La conversación no se persiste y no se escribe en los logs — ni siquiera cuando falla: ahí se registra el tipo de error, nunca el contenido.
 
-**⚠️ Esto hay que tenerlo resuelto en el código, no solo en el discurso.** Un documento subido a un servidor es un dato de salud identificable. Si en la demo se ve un RUT real, es descalificación.
+**Esto está en el código, no en el discurso:** `Conversacion.astro` no tiene `<input>` ni `<textarea>`, y `api/chat.ts` no hace `console.log` de la conversación. Se puede mostrar en vivo si lo piden.
 
 ### "¿Dónde está Claude?"
 
-> En dos lugares, y ambos se ven en la demo: **genera las explicaciones** del paso 2, adaptadas a la condición y al nivel de comprensión; y **lee los documentos** del paso 3 para extraer el diagnóstico y las indicaciones, y construir el calendario.
+> **Genera la conversación del paso 2 en vivo**, adaptada a la condición: el brief emocional de los primeros minutos después del diagnóstico. Se ve escribiendo en streaming, token a token — no es texto prehorneado y por eso se nota.
 >
-> El segundo es el que no se puede hacer con reglas: cada documento viene distinto.
+> Y lo que se ve al lado también importa: **lo que Claude escribe pasa por un filtro nuestro antes de llegar a pantalla.** Claude es el motor, no la última palabra.
 
 ### "El paso 2 es solo botones. ¿No es contenido estático?"
 
@@ -151,7 +154,11 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 
 > Existe, y es la mejor prueba de que el problema es real: el Estado ya reconoce que la continuidad se rompe.
 >
-> FOFAR recuerda **la hora que ya existe**. Nosotros entramos antes: en el minuto del diagnóstico, cuando todavía no hay hora que recordar. Y agregamos lo que hoy no está: entender qué le pasa y coordinar con el especialista.
+> FOFAR recuerda **la hora que ya existe**. Nosotros entramos antes: en el minuto del diagnóstico, cuando todavía no hay hora que recordar. Y agregamos lo que hoy no está: entender qué le pasa y saber qué le van a pedir antes de ir.
+>
+> Y hay algo que descubrimos verificando el catálogo y que le da vuelta al argumento: **FOFAR exige estar en control en el CESFAM y pertenecer al Programa Cardiovascular. PACAM exige tener los controles al día.** O sea la continuidad **ya es requisito de acceso al beneficio** — no es una promesa nuestra, es cómo funciona el Estado hoy. Nosotros hacemos legible ese incentivo: si vas a tus controles, además desbloqueas esto.
+
+**Fuentes:** minsal.cl/fofar (requisitos de acceso) · saludresponde.minsal.cl (PACAM, controles al día).
 
 ### "¿Por qué solo dos enfermedades?"
 
@@ -159,7 +166,57 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 
 ### "¿Cómo coordinan agenda con instituciones?"
 
-> ⚠️ **Pendiente de definir.** Hay que tener una respuesta antes del pitch: ¿integración real, derivación asistida o simulación en la demo? Prometer integración con la red pública sin tenerla es el tipo de afirmación que el jurado desarma en una pregunta.
+> **No coordinamos la hora, y lo decimos primero: es derivación asistida.** Le decimos exactamente dónde, con qué papeles y qué pedir; la hora la pide él.
+>
+> Lo decimos así porque lo fuimos a ver. Ninguno de los sistemas de agendamiento de Chile —RAYEN, que está en más del 76% de la atención primaria, SIDRA, Doctoralia, I-MED— expone una API que un tercero pueda usar sin convenio previo. Prometer integración en dos días sería mentirles.
+>
+> Lo que sí es público es dónde ir: el MINSAL publica en datos.gob.cl, con licencia abierta, **5.303 establecimientos vigentes en 344 comunas** con dirección y teléfono. Eso es real y es de hoy.
+>
+> Y el camino formal existe: el MINSAL tiene un Núcleo de Interoperabilidad sobre FHIR. Esa es la integración de verdad, y es un convenio, no un fin de semana.
+
+**Fuentes:** rayensalud.com (cobertura APS) · `datos.gob.cl/dataset/establecimientos-de-salud-vigentes`, licencia CC0, CSV descargado y contado el 2026-08-05 · `interoperabilidad.minsal.cl` (IG FHIR, v0.4.7 STU1 Draft).
+
+**⚠️ No nombrar Hospital Digital.** `hospitaldigital.gob.cl` no tiene registro DNS: si alguien lo busca en vivo, no existe.
+
+### "El paciente puede decir que se siente mal. ¿Qué hacen?"
+
+> Los botones no cierran ese riesgo, y por eso no nos apoyamos en ellos. Un botón que dice "me siento mal" es un síntoma reportado igual — y esos botones los escribe Claude en vivo, así que la lista no la controlamos nosotros.
+>
+> Entonces pusimos tres cosas. **Uno:** las opciones que devuelve el modelo pasan por un filtro nuestro, código nuestro, determinista, antes de mostrarse. Si una toca el léxico de alarma, no se convierte en conversación: se convierte en derivación. **Dos:** hay un botón fijo, "Me siento mal ahora", en el pie de todas las pantallas — prefiero controlarlo yo a que aparezca por azar. **Tres:** esa pantalla es terminal. No la contesta la enfermera, la contesta el sistema: entrega el 131, y ahí se corta.
+>
+> **No gestionamos urgencias, no evaluamos síntomas, y lo dice la pantalla.**
+
+**Está en el código:** `src/lib/alarma.ts` (léxico + `tocaAlarma`), aplicado en `api/chat.ts` → `extraerOpciones()`, pantalla en `src/pages/urgencia.astro`. El 131 (SAMU) y el 600 360 77 77 (Salud Responde) van con su fuente citada en pantalla.
+
+### "¿Esto es sostenible? ¿Quién lo paga?"
+
+> El adoptante es una caja de compensación, y el negocio es **costo evitado**: un afiliado crónico compensado cuesta mucho menos que uno que llega a urgencias.
+>
+> Y hay un hecho de mercado que nos ordenó el foco: en Chile hay **cuatro cajas de compensación, y las cuatro ya compiten en lo mismo** — telemedicina gratis o casi, y descuento en medicamentos. Los Andes con copago cero, Los Héroes desde $990, La Araucana con Mediclic.
+>
+> **Ninguna compite en continuidad.** La telemedicina resuelve el episodio; nosotros resolvemos el intervalo — y el intervalo es donde el paciente crónico se descompensa.
+>
+> Por eso no llegamos a competir con Mediclic: **llegamos a completarlo.** El canal de atención ya existe y ya está integrado. Lo que le falta es qué pasa entre una teleconsulta y la siguiente.
+
+**⚠️ Mediclic es partner del Lab y puede estar en la sala.** Conviene conversarlo antes de decirlo en el escenario — es una fortaleza si está hablado y una incomodidad si se enteran ahí.
+
+### "¿Qué los diferencia de Salud Responde o de la app de FONASA?"
+
+> Salud Responde te contesta si tú llamas. La app de FONASA te sirve si sabes qué buscar. **Las dos suponen que la persona ya tomó la iniciativa** — y nuestro problema es exactamente el que no la toma.
+>
+> Nosotros no esperamos que venga: entramos en el minuto del diagnóstico, sin que tenga que instalar nada, registrarse ni saber qué preguntar.
+>
+> Y no somos un directorio de beneficios. Un directorio te dice que el beneficio existe. Nosotros te decimos **qué papel te van a pedir en el mesón y si el tuyo está vencido.**
+
+### "¿Cómo saben que el paciente efectivamente fue al control?"
+
+> Hoy no lo sabemos, y no vamos a decir que sí.
+>
+> Sin cuenta y sin canal de salida no hay forma de volver a preguntarle a los tres meses — y si volviera solo al sitio, estaríamos midiendo justo a los que menos lo necesitan.
+>
+> **La medición correcta no es del lado del paciente, es del lado del centro de salud:** la asistencia al control ya queda registrada en el sistema público. Se compara la cohorte de forma agregada y anonimizada, sin tocar al paciente y sin pedirle nada. Eso además encaja con quien adoptaría esto.
+
+**⚠️ Ojo con la contradicción interna:** si en algún momento se dice "recordatorios" o "encuesta post-atención", esta respuesta se cae — ambas requieren un canal de salida que hoy no existe. Ver D1 en [preguntas-abiertas.md](preguntas-abiertas.md).
 
 ---
 
@@ -183,11 +240,23 @@ Hoy es "Proyecto Continuidad", que es una descripción, no un nombre. Cinco cand
 
 | Cifra | Uso en el pitch | Fuente | Estado |
 |---|---|---|---|
-| 27,6% hipertensión (≥15 años) → *"1 de cada 4"* | Apertura | ENS 2016–2017, MINSAL | 🟡 Verificar cita exacta |
-| 12,3% diabetes tipo 2 (≥15 años) → *"1 de cada 8"* | Apertura | ENS 2016–2017, MINSAL | 🟡 Verificar cita exacta |
-| Control mínimo cada 3 meses | Nivel 2 | Orientación Técnica PSCV, MINSAL | 🟡 Verificar |
-| Cobertura efectiva con incentivos asociados | Nivel 3 | Evaluación de programas gubernamentales / MINSAL | 🔴 **Verificar antes de decirlo** |
-| 20% de la población sobre 60 años al 2035 | Cierre | Claude Impact Lab · Longevidad | 🟡 Verificar fuente primaria |
+| 27,6% hipertensión (≥15 años) → *"1 de cada 4"* | Apertura | ENS 2016–2017, vía OOTT Metas Sanitarias Ley 19.813, MINSAL | ✅ Confirmada |
+| 12,3% diabetes (≥15 años) → *"1 de cada 8"* | Apertura | ENS 2016–2017, vía OOTT Metas Sanitarias Ley 19.813, MINSAL | ✅ Confirmada — **decir "diabetes", no "diabetes tipo 2"** |
+| Cobertura efectiva con incentivos asociados | Nivel 3 | OOTT Metas Sanitarias Ley 19.813, MINSAL — bono de desempeño colectivo | ✅ Confirmada y más fuerte de lo que creíamos |
+| 5.303 establecimientos vigentes en 344 comunas | Respuesta de agenda | `datos.gob.cl`, dataset MINSAL, CC0 — CSV descargado y contado 2026-08-05 | ✅ Confirmada |
+| RAYEN en más del 76% de la APS | Respuesta de agenda | rayensalud.com (cita literal del sitio) | ✅ Confirmada |
+| GES: **Copago Cero en FONASA, 20% en Isapre** | Apoyos / demo | ChileAtiende ficha 2464 | ✅ Confirmada — **nunca decir "gratis" a secas**, es falso para Isapre |
+| Cédula por ambos lados · receta máx. 6 meses | Demo, bloque de documentos | ChileAtiende / Farmacia Popular / convenio FONASA | ✅ Confirmada |
+| FOFAR exige control en CESFAM y PSCV | Respuesta a "¿no existe ya esto?" | minsal.cl/fofar | ✅ Confirmada |
+| Cuatro cajas de compensación en Chile | Sostenibilidad | Cajas de Chile | ✅ Confirmada |
+| ~~Control mínimo cada 3 meses~~ | ~~Nivel 2~~ | — | 🔴 **RETIRADA.** Falsa como regla general: los 3 meses son el caso de riesgo CV alto (OT PSCV 2017) |
+| ~~20% sobre 60 años al 2035~~ | ~~Cierre~~ | — | 🔴 **RETIRADA.** No se pudo confirmar en fuente primaria del INE. El cierre ya no la necesita |
+
+**Pendientes que NO se dicen mientras no cierren:**
+
+- 🔴 Línea base de asistencia al primer control: **no existe públicamente en Chile.** El instrumento es el REM-P4, y la línea base es entregable del piloto. Decirlo así es más fuerte que inventarla.
+- 🔴 No usar el "54% a 4 meses / 35% a 12 meses" como línea base: es **adherencia farmacológica**, no asistencia a control. Sirve para dimensionar el problema, no como base del KPI norte.
+- 🔴 No decir "7 de cada 10 diabéticos del país": el denominador oficial es población FONASA inscrita y validada **por establecimiento**, no nacional.
 
 > Las bases descalifican por afirmaciones clínicas sin fuente verificable. **Cifra sin verificar, cifra que no se dice.** El pitch funciona igual sin ninguna de ellas.
 
@@ -196,9 +265,11 @@ Hoy es "Proyecto Continuidad", que es una descripción, no un nombre. Cinco cand
 ## Checklist previo
 
 - [ ] Cronometrar en voz alta. 3:00 es poco: si te pasas, se corta.
-- [ ] Verificar las 5 cifras. Eliminar las que no cierren.
-- [ ] Demo del paso 3 ensayada, con documento sintético cargado y listo.
+- [x] ~~Verificar las 5 cifras~~ — hechas: 3 confirmadas, 2 retiradas. Ver tabla arriba.
+- [ ] **Decidir A3 con hora tope** (Claude leyendo documento). Si no va, el momento demo es el streaming del paso 2 y esto ya está escrito así.
+- [ ] Demo del paso 2 ensayada: streaming visible + explicar el filtro de alarma.
 - [ ] Confirmar que no aparece ningún dato real en pantalla.
-- [ ] Definir la respuesta sobre coordinación de agenda.
+- [x] ~~Definir la respuesta sobre coordinación de agenda~~ — derivación asistida, con fuentes. Ver respuestas del jurado.
 - [ ] Tener a mano la consola de Anthropic.
 - [ ] Decidir quién habla. Una sola voz en 3 minutos.
+- [ ] Que Patricio Pacheco tome las preguntas clínicas (síntoma de alarma, frecuencia de controles).

@@ -1,254 +1,180 @@
-# Preguntas abiertas — para afinar el relato
+# Preguntas abiertas — revisión
 
-Lo que falta decidir para que el pitch deje de tener huecos. Cada pregunta indica **qué cambia según la respuesta** — no son preguntas de trámite, son bifurcaciones reales.
+Revisado el **5 de agosto de 2026**, después de construir la app, verificar el catálogo contra ChileAtiende e investigar integraciones y mercado.
 
-**Cómo usar este documento:** responde en la línea `**R:**` de cada una. Las del bloque A hay que responderlas sí o sí antes de subir al escenario. Las demás mejoran el relato pero no lo bloquean.
-
----
-
-## Bloque A — Bloqueantes
-
-Sin estas respuestas, el pitch tiene un agujero que el jurado va a encontrar.
-
-### A1 · ¿Cómo se coordina la agenda con las instituciones?
-
-Es la pregunta más fácil de hacer y la que hoy no tiene respuesta. Tres caminos posibles:
-
-- **Integración real** con algún sistema de agendamiento
-- **Derivación asistida**: le decimos exactamente dónde, cómo y con qué pedir la hora, pero la pide él
-
-
-**Qué cambia:** si dices "coordinamos hora" y en realidad es lo segundo, un juez lo desarma en una pregunta. Si lo declaras como derivación asistida desde el principio, es honesto y sigue siendo valioso. La opción 1 en día y medio es improbable.
-
-**R:**
-
-- **Integración real** con algún sistema de agendamiento
-- **Derivación asistida**: le decimos exactamente dónde, cómo y con qué pedir la hora, pero la pide él
-
-estamos explorando opciones de integracion con sistemas reales, busca los 5 mas importantes, pero tambien le damos los datos publicos de atencion comuna a comuna en chile
+**Qué cambió:** de 19 preguntas, **11 están cerradas**, **4 siguen abiertas** y **1 quedó refutada por el código**. Y aparecieron **5 preguntas nuevas** que no existían antes de tomar las decisiones.
 
 ---
 
-### A2 · ¿Quién es el adoptante? ¿A quién le estás vendiendo esto?
+## Tablero
 
-El cierre del pitch cambia entero según a quién le hables:
-
-- **CESFAM / atención primaria** → el argumento es descongestionar y cumplir metas de cobertura efectiva
-- **Caja La Araucana** (el partner del Lab, con acceso a evaluación de adopción real) → el argumento es el bienestar de sus afiliados y el costo evitado
-- **FONASA / MINSAL** → el argumento es sistémico y de política pública
-- **Directo al paciente** → tienes un problema de sostenibilidad que hay que responder
-
-**Qué cambia:** el bloque de cierre, el KPI que pones primero y la definición de "éxito". Hoy el pitch no le habla a nadie en particular.
-
-**R:**
-
-Caja La Araucana** (el partner del Lab)
-mediclic (el partner del Lab)
-sirak (el partner del Lab)
-pero con eso en mente busca competidores de estos adoptantes
-
----
-
-### A3 · ¿Qué se demuestra en vivo, exactamente?
-
-Tienes 3 minutos y la rúbrica evalúa "funcionamiento demo". No cabe mostrar los tres pasos completos.
-
-**Qué cambia:** el momento más fuerte que tienes es Claude leyendo un documento subido y devolviendo un calendario de controles — prueba el producto y prueba que Claude es el motor, en un solo gesto. Pero si eso no va a estar funcionando, hay que decidir el reemplazo ahora y no la noche antes.
-
-**R:**
-
-estamos construyendo eso
+| # | Pregunta | Estado |
+|---|---|---|
+| A1 | Coordinación de agenda | ✅ Cerrada — derivación asistida |
+| A2 | Quién es el adoptante | ✅ Cerrada — La Araucana + Mediclic |
+| A3 | Qué se demuestra en vivo | 🔴 **Abierta y urgente** |
+| A4 | Consentimiento y documentos | ✅ Cerrada por arquitectura |
+| A5 | Profesional de salud en el equipo | ✅ Cerrada — Patricio Pacheco |
+| B1 | La persona del pitch | ✅ Cerrada — Rosa |
+| B2 | Nombre del producto | ✅ Cerrada — Hilo |
+| B3 | Entra el botón de apoyos | ✅ Cerrada — sí, construido y verificado |
+| B4 | Línea base real | 🔴 Abierta — la das tú |
+| B5 | Por qué ahora | 🟡 Parcial — falta respaldo |
+| C1 | Canal de recordatorios | ✅ Cerrada — solo web |
+| C2 | Quién sube los documentos | ✅ Cerrada — el paciente |
+| C3 | Quién no tiene smartphone | 🟡 Propuesta abajo |
+| C4 | Termina en el paso 3 | 🟡 Propuesta abajo |
+| C5 | Síntoma preocupante | ⚠️ **Refutada por el código** |
+| D1 | Cómo saben que fue al control | ⚠️ **Contradice a C1** |
+| D2 | Diferenciación | 🟡 Propuesta abajo |
+| D3 | Sostenibilidad | 🟡 Propuesta abajo |
+| D4 | Claude se equivoca leyendo | 🟡 Reformulada abajo |
 
 ---
 
-### A4 · ¿Qué pasa con el consentimiento y los documentos en la demo?
+## Lo que se cerró
 
-Subir un documento médico es procesar un dato de salud identificable. Las bases descalifican por PII.
+**A1 · Agenda → derivación asistida.** No prometemos integración. El argumento: *"la agenda pública ya está digitalizada — SIDRA superó el 95% en módulos de agenda. El problema no es que falte el dato, es que el paciente no llega a él."* Más los datos abiertos de establecimientos por comuna, que sí son factibles hoy. Detalle en [integraciones-y-mercado.md](integraciones-y-mercado.md).
 
-Preguntas concretas:
-- ¿El documento que se sube en la demo es 100% sintético? ¿Quién lo prepara?
-- ¿El documento se guarda en algún lado o se procesa y se descarta?
-- ¿Hay una pantalla de consentimiento antes de subir, o se sube y ya?
+**A2 · Adoptante → La Araucana, con Mediclic como socio y no competidor.** Las cuatro cajas ya compiten en telemedicina barata; ninguna compite en continuidad.
 
-**Qué cambia:** si en la demo aparece un RUT real en pantalla, es descalificación inmediata. Y tener la pantalla de consentimiento diseñada convierte una vulnerabilidad en una fortaleza del pitch.
+**A4 · Consentimiento → resuelto por arquitectura.** No hay `<input>` en el sitio, así que no hay dónde entre un dato personal. Dejó de ser una promesa de política y pasó a ser una propiedad del código.
 
-**R:**
+**B2 · Nombre → Hilo.** Sale de la tesis de diseño, es de una sílaba y tiene el doble sentido exacto: el hilo de la conversación y el hilo de atención que se corta.
 
-todo esto sera con data mockup
+**B3 · Apoyos → sí, y quedó verificado.** 4 de 8 entradas contrastadas contra fichas de ChileAtiende. Salió una corrección importante: GES **no es "gratis"** en general — es Copago Cero en FONASA y 20% en Isapre.
 
----
-
-### A5 · ¿El equipo tiene un profesional de salud?
-
-Las bases del Lab piden que cada equipo integre al menos un profesional de salud además de alguien técnico.
-
-**Qué cambia:** si lo tienen, esa persona debe hablar o al menos estar presente en las preguntas — da credibilidad clínica que ningún desarrollador puede dar. Si no lo tienen, hay que saberlo ya.
-
-**R:**
-
-si, patricio pacheco 
+**C1 · Canal → solo web.** Con una consecuencia que nadie había mirado: ver D1.
 
 ---
 
-## Bloque B — Las que afilan el relato
+## ⚠️ C5 — la respuesta fue refutada por el propio código
 
-No bloquean, pero son la diferencia entre un pitch correcto y uno que se recuerda.
+**Tu respuesta fue:** *"no existen respuestas de paciente, todo el sistema conversacional es vía botones."*
 
-### B1 · ¿Quién es la persona con la que abres?
+**El código dice lo contrario**, y lo dice explícitamente en `src/lib/alarma.ts`:
 
-El pitch abre con "a alguien le acaban de decir que tiene diabetes". Genérico. Si tiene nombre, edad, comuna y una frase de por qué no volvió al control, el jurado se acuerda de ella tres horas después.
+> *"Los botones de la conversación los ESCRIBE CLAUDE EN VIVO, así que la lista de opciones no la controlamos nosotros. Un botón que dice «me duele el pecho» es un síntoma reportado, aunque sea un botón y no un teclado. Decir «todo es por botones, entonces no hay riesgo» es falso."*
 
-**Qué cambia:** puedes cerrar el pitch volviendo a esa persona. Es el recurso más barato y más efectivo que existe en 3 minutos.
+Que no haya teclado elimina el riesgo de **PII**, pero no el de **síntoma reportado** — porque el que escribe los botones es el modelo, no nosotros.
 
-**Ojo:** si es una persona real, no uses su nombre ni datos reales. Un caso compuesto y declarado como tal funciona igual.
+**Está resuelto en el producto:** filtro determinista sobre las opciones, pantalla `/urgencia`, botón fijo en todas las pantallas, teléfonos con fuente citada. Es de lo más fuerte que hay para mostrar al jurado.
 
-**R:** inventa una
-
----
-
-### B2 · ¿Cómo se llama el producto?
-
-Hoy es "Proyecto Continuidad", que es una descripción, no un nombre.
-
-**Qué cambia:** un nombre le da algo que repetir al jurado, y aparece en la ficha de impacto y en el video. Un nombre en español, corto y que se entienda al escucharlo, vale más que uno ingenioso.
-
-**R:** dame propuestas
+> 🎯 Vale la pena contar esto tal cual en el pitch si preguntan: *"creímos que los botones nos protegían, y no era cierto. Los botones los escribe el modelo."* Reconocer un error de diseño propio y mostrar cómo se cerró vale más que decir que nunca hubo riesgo.
 
 ---
 
-### B3 · ¿Entra o no el botón de apoyos estatales?
+## ⚠️ D1 — contradice a C1, y es un agujero real
 
-Estaba en el flujo documentado y desapareció de los tres pasos actuales. El material está en `catalogo-apoyos.md`.
+**C1 dice:** el producto es solo web, sin canal saliente.
+**D1 dice:** medimos la asistencia al control por auto-reporte y encuesta CSAT.
 
-**El argumento a favor:** FOFAR entrega gratis los medicamentos de DM2 e HTA pero exige estar en control en el CESFAM; PACAM exige controles al día. **La continuidad ya es requisito de acceso a beneficios.** Eso convierte el botón en un incentivo directo a tu tesis: "si vas a tus controles, además desbloqueas esto".
+**No se puede hacer las dos cosas.** Sin login, sin correo y sin canal saliente, **no hay forma de volver a contactar a Rosa a los tres meses para preguntarle si fue al control.** Ella tendría que volver sola al sitio, y si volviera sola es precisamente porque ya está enganchada — o sea la medición estaría sesgada hacia los que menos la necesitan.
 
-**Qué cambia:** es probablemente el argumento más potente que tienes y hoy no está en el pitch.
+Esto no es un detalle: **es el instrumento de medición de la métrica norte.** Sin él, el bloque 3 del pitch —un tercio del tiempo— se cae con una pregunta.
 
-**R:** si entra y necesito que busques en chileatiende
+**Tres salidas, de más honesta a más ambiciosa:**
 
----
+1. **Declararlo como límite.** *"Hoy medimos el nivel 1. Los niveles 2 y 3 requieren un canal de reencuentro, y ese es el siguiente paso."* Cuesta cero y es defendible.
+2. **Medirlo del lado del CESFAM, no del paciente.** La asistencia al control ya la registra el sistema público. La cohorte se compara agregada y anonimizada, sin tocar al paciente. **Es la más sólida** y encaja con el adoptante.
+3. **Un canal opt-in mínimo.** Que el paciente elija dar un canal, con consentimiento explícito. Contradice "cero datos" y hay que sopesarlo.
 
-### B4 · ¿Cuál es la línea base real?
-
-Los KPIs no significan nada sin ella. ¿Qué porcentaje de pacientes recién diagnosticados asiste hoy a su primer control?
-
-**Qué cambia:** si tienes ese número, el pitch pasa de "creemos que mejora la asistencia" a "hoy es X, apuntamos a Y". Es la diferencia entre una intención y una hipótesis medible.
-
-**Dónde buscarlo:** DEIS, estadísticas del PSCV, evaluaciones de programas gubernamentales. Si no existe públicamente, **decirlo también es una respuesta válida** — "nadie está midiendo esto" es en sí un hallazgo.
-
-**R:** te los doy despues
+**Recomiendo la 2**, y decir la 1 si el jurado aprieta.
 
 ---
 
-### B5 · ¿Por qué ahora? ¿Por qué no se hizo antes?
+## Lo que sigue abierto
 
-Todo pitch necesita responder por qué este es el momento. Candidatos: los modelos recién ahora leen un documento fotografiado y mal encuadrado; la penetración de WhatsApp; la ley 21.719 que obliga a repensar el manejo de datos de salud.
+### 🔴 A3 · Qué se demuestra en vivo — lo más urgente
 
-**Qué cambia:** sin esto, la pregunta implícita del jurado es "si es tan obvio, ¿por qué no existe?".
+Tu respuesta fue *"estamos construyendo eso"*, refiriéndote a la carga de documentos. **No se construyó.** Lo que existe es el hilo conversacional, cuidados, apoyos y papeles.
 
-**R:** costo eficiencia, y aumento de casos, te respaldo luego con datos
+**El pitch ya se corrigió** para demostrar el paso 2 (Claude generando mensaje y botones en vivo, recorriendo dos caminos) y cerrar en el bloque negro de documentos. Falta que lo confirmes: **¿se queda así, o alguien alcanza a construir la carga de documentos?** Si no hay respuesta, se queda así — y está bien.
 
----
+### 🔴 B4 · Línea base — la das tú
 
-## Bloque C — Las que definen el producto
+Sin ella, el nivel 2 no tiene ancla. Y si no existe públicamente, **decirlo también es un hallazgo**: "nadie está midiendo esto" es en sí un argumento.
 
-Afectan lo que se construye. Si no alcanzan a resolverse, hay que saber qué se promete y qué no.
+### 🟡 B5 · Por qué ahora
 
-### C1 · Los recordatorios: ¿quién los paga y por qué canal salen de verdad?
-
-SMS tiene costo por mensaje. WhatsApp Business API requiere aprobación de plantillas y una cuenta verificada — no se levanta en un día. Telegram y correo son los baratos e inmediatos.
-
-**Qué cambia:** si en el pitch prometes cuatro canales y en la demo funciona uno, hay que decir cuál está operativo y cuáles son el roadmap. Prometer WhatsApp sin tenerlo aprobado es riesgoso.
-
-**R:** partiremos por la web, la demo sera via web
+Dijiste costo-eficiencia y aumento de casos, con datos por venir. Un tercer argumento que ya tienes gratis: **la ley 21.719 entra en vigencia el 1 de diciembre de 2026** y obliga a repensar el manejo de datos de salud. Un producto que nace sin recolectar datos personales llega en el momento exacto.
 
 ---
 
-### C2 · ¿Quién sube los documentos: el paciente o un familiar?
+## Propuestas que pediste
 
-Un paciente de 70 años recién diagnosticado fotografiando un documento en el pasillo del CESFAM es un supuesto fuerte. El brief de diseño ya asume que el acompañante es un usuario clave.
+### C3 · Quién no tiene smartphone
 
-**Qué cambia:** si el usuario real es el hijo o la hija, el copy, el tono y el diseño cambian. Y el pitch también: "acompañamos al paciente y a quien lo cuida" es una historia distinta.
+Tienes razón en que es raro. Pero la respuesta honesta y corta es mejor que negar el caso:
 
-**R:**
-paciente sube sus documentos
----
+> *"El QR lo puede escanear quien lo acompaña — hijo, nieto, vecino. Y como es una URL sin login, se puede dictar por teléfono y abrir después en cualquier computador. Para el que no tiene ninguna de las dos cosas, el valor lo entrega igual el profesional: la lista de papeles se imprime. No pretendemos llegar al 100% desde el día uno."*
 
-### C3 · ¿Qué pasa con quien no tiene smartphone?
+Reconocer el límite en la última frase es lo que la hace creíble.
 
-Es un porcentaje relevante del paciente crónico mayor, y es justo el de mayor riesgo.
+### C4 · ¿Termina en el paso 3?
 
-**Qué cambia:** si tienes una respuesta —aunque sea "el familiar lo escanea", o "por eso los recordatorios salen por SMS, que funciona en cualquier teléfono"— demuestra que pensaste en el usuario real y no en el ideal. Si no la tienes, es la pregunta que te deja mudo.
+**Sí, y decirlo.** Una frase de visión, sin prometer:
 
-**R:** dame propuestas, pero es raro hoy que alguien no tenga celular o familiar con celular
+> *"Esto es la puerta de entrada. Lo que sigue es el acompañamiento entre controles y la alerta temprana al equipo clínico cuando alguien deja de aparecer. Hoy construimos la puerta, porque si la puerta no funciona lo demás da lo mismo."*
 
----
+Evita el error clásico de vender los cinco agentes de `AGENTS.md` cuando está construido uno.
 
-### C4 · ¿El producto termina en el paso 3 o sigue después?
+### D2 · Diferenciación
 
-`AGENTS.md` describe cinco agentes: onboarding, plan, acompañamiento, señales y cartera clínica. El pitch actual cubre el primero y parte del segundo.
+> *"Salud Responde te contesta si tú llamas. La app de FONASA te sirve si sabes qué buscar. Las dos suponen que la persona ya tomó la iniciativa — y nuestro problema es exactamente el que no la toma.*
+>
+> *Nosotros no esperamos que venga: entramos en el minuto del diagnóstico, sin que tenga que instalar, registrarse ni saber qué preguntar. No somos un directorio de beneficios. Somos el acompañamiento entre un control y el siguiente."*
 
-**Qué cambia:** la tesis se juega en la detección temprana de descompensación y el contacto proactivo del equipo clínico — eso es el agente 4 y 5, y no está en el pitch. Decidir si se menciona como visión ("esto es la puerta de entrada a X") o si se omite para no prometer de más.
+### D3 · Sostenibilidad
 
-**R:** dame una propuesta
+> *"El adoptante es una caja de compensación, y el negocio es costo evitado: un afiliado crónico compensado cuesta mucho menos que uno que llega a urgencias.*
+>
+> *La Araucana ya tiene el canal armado — entrega telemedicina por Mediclic. Nosotros no competimos con eso: lo completamos. Mediclic resuelve la consulta; Hilo resuelve el intervalo entre una consulta y la siguiente, que es donde el paciente crónico se descompensa."*
 
----
+### D4 · Reformulada — "¿qué pasa si Claude se equivoca?"
 
-### C5 · ¿Qué hace el sistema cuando el paciente responde algo preocupante?
+La pregunta original (Claude leyendo mal un documento) **no aplica**: no hay carga de documentos. Pero la pregunta de fondo sí viene, y la arquitectura ya la responde:
 
-Si alguien escribe o reporta un síntoma de alarma, ¿qué pasa? Hoy no está definido y es un riesgo clínico y legal.
+> *"Claude no escribe el contenido clínico. Los cuidados, los apoyos y los papeles los escribieron personas y cada uno lleva su fuente citada. Claude hace una sola cosa: el acompañamiento emocional del primer minuto, y las opciones de respuesta.*
+>
+> *Si Claude falla, la página lo dice con sus palabras y te lleva igual a tus cuidados. Lo que no hace nunca es inventarte una respuesta y hacerla pasar por la enfermera."*
 
-**Qué cambia:** tener una respuesta ("derivamos a consulta inmediata, no gestionamos urgencias") es un guardarraíl que el jurado va a valorar. No tenerla es una vulnerabilidad.
-
-**R:** no existen respuestas de paciente, todo el sistema conversacional es via botones
-
----
-
-## Bloque D — Las que va a preguntar el jurado
-
-Ya hay respuestas preparadas en `pitch.md` para privacidad, dónde está Claude, el paso 2 con botones, FOFAR y por qué dos enfermedades. Estas son las que faltan:
-
-### D1 · "¿Cómo saben que el paciente efectivamente fue al control?"
-
-Toda tu métrica norte depende de esto. ¿Auto-reporte? ¿Integración con el CESFAM? ¿Confirmación por el canal de recordatorio?
-
-**Qué cambia:** el auto-reporte es débil pero honesto y factible. Sin respuesta, el KPI norte queda sin instrumento de medición y todo el bloque 3 del pitch se cae.
-
-**R:** auto reporte, preguntas sobre como fue su atencion de tipo csat o encuesta post evaluacion
+Es de las respuestas más fuertes que hay, y es verdad en el código hoy.
 
 ---
 
-### D2 · "¿Qué los diferencia de Salud Responde, de la app de FONASA o de cualquier app de salud?"
+## Preguntas nuevas que surgieron de las decisiones
 
-**Qué cambia:** la respuesta probable es el momento de entrada —nadie interviene en el minuto del diagnóstico— pero hay que decirla con seguridad y no improvisarla.
+### N1 · ¿El proyecto se llama Hilo o Proyecto Continuidad?
 
-**R:** dame propuestas
+Si Hilo queda, hay que actualizar `README.md`, la ficha de impacto y el video. **Es un cambio de cinco minutos, pero si no se hace el jurado ve dos nombres distintos** entre el repo y el pitch.
 
----
+### N2 · ¿El léxico de alarma apunta a la superficie correcta?
 
-### D3 · "¿Esto es sostenible después de la hackatón? ¿Quién lo paga?"
+`tocaAlarma()` corre sobre **las opciones que genera Claude**, no sobre lo que dice el paciente — porque el paciente no escribe. Pero el system prompt ya le prohíbe a Claude ofrecer opciones sobre síntomas.
 
-Conecta con A2. Las soluciones ganadoras acceden a evaluación de adopción real vía Caja La Araucana, así que la pregunta va a venir.
+Entonces: **si el prompt funciona, el filtro no se dispara nunca; y si el filtro se dispara, es que el prompt falló.** Eso está bien como defensa en profundidad, pero conviene tenerlo claro antes de que el jurado pregunte "¿y cuándo se activa esto?". La respuesta correcta es *"es la red bajo el trapecio: si nunca se usa, mejor"*.
 
-**R:** dame propuesta
+Y falta decidir quién mantiene el léxico y con qué criterio se agregan términos.
 
----
+### N3 · ¿Qué comuna usa la demo?
 
-### D4 · "¿Qué pasa si Claude se equivoca leyendo el documento?"
+Farmacia Popular **es municipal, no nacional**: listado, precios y requisitos cambian por comuna. Rosa es de La Pintana. O la demo se ancla a una comuna concreta y se dice, o se declara la variabilidad. Mostrarlo como beneficio universal es una afirmación falsa.
 
-Un calendario de controles mal extraído es un daño real.
+### N4 · ¿Mediclic sabe que lo estamos proponiendo como socio?
 
-**Qué cambia:** la respuesta correcta es que el paciente confirma lo extraído antes de que se convierta en su plan, y que nada se ejecuta sin esa confirmación. Si eso no está diseñado, hay que diseñarlo — es barato y cierra un flanco.
+El pitch dice "no competimos con Mediclic, lo completamos". Mediclic es partner del Lab y podría estar en la sala. **Es una fortaleza si está conversado y una incomodidad si se enteran ahí.** Vale la pena mencionarlo antes.
 
-**R:** dame propuesta
+### N5 · Si no hay canal saliente, ¿qué hace el botón 3?
+
+El menú tiene tres botones y el tercero está reservado al enganche con el acompañamiento continuo. Pero C1 cerró que no hay canal saliente. **Entonces el botón 3 no puede recordar nada.** Hoy apunta a los papeles, lo cual funciona, pero deja de ser "tu primer control" en sentido estricto. O se renombra o se acota lo que promete.
 
 ---
 
 ## Orden sugerido
 
-Si el tiempo alcanza para pocas: **A1, A3, A4, B3, D1**.
+Si el tiempo alcanza para tres: **A3, D1, N1.**
 
-- **A1** y **A3** son las que te dejan sin respuesta en vivo.
-- **A4** es la que te puede descalificar.
-- **B3** es el argumento más potente que hoy no estás usando.
-- **D1** es la que sostiene todo tu bloque de KPIs.
+- **A3** define qué se demuestra, y sin eso no hay demo ensayada.
+- **D1** sostiene un tercio del pitch y hoy se contradice con C1.
+- **N1** cuesta cinco minutos y evita que el jurado vea dos nombres distintos.
