@@ -8,19 +8,23 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 
 ### 0:00 – 0:40 · El problema
 
-> Hoy, en algún CESFAM de Chile, a alguien le acaban de decir que tiene diabetes tipo 2.
+> Rosa tiene 62 años y trabaja de manipuladora de alimentos en un colegio de La Pintana.
 >
-> Sale de la consulta con una receta y una hoja de papel. Nadie le explicó qué significa vivir con esto. No sabe qué puede comer, qué puede hacer, ni cuándo tiene que volver.
+> Fue al consultorio por un dolor de rodilla, y salió con un diagnóstico de diabetes tipo 2. Le pasaron una receta y una hoja con la fecha de su próximo control: martes, nueve de la mañana.
 >
-> Y no vuelve.
+> Rosa no volvió. No porque no quisiera: **a las nueve de la mañana de un martes ella está sirviendo desayuno a cuatrocientos niños.** Nadie le dijo que podía pedir otra hora. La receta quedó en un cajón.
 >
-> Reaparece meses después, en urgencias, descompensado. Ahí sí lo atienden: con cama, con especialista, con costo.
+> Ocho meses después Rosa llegó a urgencias, descompensada. Ahí sí la atendieron: con cama, con especialista, con costo.
 >
 > El sistema no colapsa por gente que enferma. **Colapsa por gente que se pudo haber mantenido sana.**
 >
-> En Chile, 1 de cada 4 adultos tiene hipertensión y 1 de cada 8 tiene diabetes tipo 2. Es un tercio del país entrando a una condición crónica que **se controla** — si hay continuidad.
+> En Chile, 1 de cada 4 adultos tiene hipertensión y 1 de cada 8 tiene diabetes tipo 2. Un tercio del país entrando a una condición que **se controla** — si hay continuidad.
 
-**Nota de entrega:** una sola persona, un solo caso. Nada de cifras hasta el final del bloque. La cifra cierra, no abre.
+**Rosa es un caso compuesto, no una persona real.** Decirlo si el jurado pregunta; no hace falta decirlo en el pitch.
+
+**Nota de entrega:** una sola persona, un solo caso. Nada de cifras hasta el final del bloque — la cifra cierra, no abre. Y el detalle del horario importa: convierte "no fue" en "no pudo", que es una historia distinta y es la verdadera.
+
+**Cierre del pitch:** volver a Rosa. *"Rosa no necesitaba un hospital. Necesitaba que alguien le dijera que podía pedir otra hora."* Es el recurso más barato y más efectivo que existe en 3 minutos.
 
 ---
 
@@ -156,6 +160,22 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 ### "¿Cómo coordinan agenda con instituciones?"
 
 > ⚠️ **Pendiente de definir.** Hay que tener una respuesta antes del pitch: ¿integración real, derivación asistida o simulación en la demo? Prometer integración con la red pública sin tenerla es el tipo de afirmación que el jurado desarma en una pregunta.
+
+---
+
+## Nombre del producto — propuestas
+
+Hoy es "Proyecto Continuidad", que es una descripción, no un nombre. Cinco candidatos, en español de Chile, cortos y entendibles al escucharlos:
+
+| Nombre | Por qué | Contra |
+|---|---|---|
+| **Hilo** ⭐ | Es literalmente la tesis de diseño: *"el sitio entero es una conversación que se va llenando de cosas concretas"*. Y tiene el doble sentido exacto — el hilo de la conversación y **el hilo de atención que hoy se corta**. Una sílaba, se entiende al oírlo, no hay que explicarlo | Palabra común, difícil de posicionar en búsqueda |
+| **Al Día** | *"Estar al día con tus controles"* es literalmente el requisito que FOFAR y PACAM le exigen al paciente. El nombre es el comportamiento que queremos producir | Dos palabras, suena a app de trámites |
+| **Siguiente** | Responde la pregunta de la línea 03: *"el paciente fue atendido, ¿y ahora qué?"*. Siguiente control, siguiente paso | Vago sin contexto |
+| **Cercano** | El tono de la enfermera que se sienta al lado | Genérico, lo usa medio mundo |
+| **Vuelve** | Directo al comportamiento: volver al control | Imperativo, suena a reproche. Descartado |
+
+**Recomendación: Hilo.** Es el único que le da al jurado algo de una sílaba que repetir, y el único que sale directo de la tesis de diseño en vez de describir la categoría. *"Hilo: el acompañamiento que no se corta entre un control y el siguiente."*
 
 ---
 
