@@ -155,7 +155,11 @@ Las convenciones de trabajo con Claude Code en este repositorio están en **[CLA
 
 ## Stack
 
-> Pendiente de definir. Restricción firme: **Claude debe ser el motor principal** y su uso debe ser verificable en la consola de Anthropic.
+**Frontend:** [Astro](https://astro.build) — página web responsive (vista móvil y vista escritorio), servida como HTML prerenderizado con islas de interactividad. Sin app nativa, sin PWA instalable, sin login. Se entra por URL desde un QR.
+
+**Motor:** API de Claude, invocada desde un endpoint de servidor (el chat del brief emocional). Restricción firme: **Claude es el motor principal** y su uso debe ser verificable en la consola de Anthropic.
+
+> El detalle de qué es estático, qué es isla de cliente y qué requiere servidor está en [`docs/brief-diseno.md`](docs/brief-diseno.md).
 
 ## Instalación
 

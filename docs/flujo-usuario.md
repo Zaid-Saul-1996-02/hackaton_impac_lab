@@ -65,7 +65,7 @@ flowchart TD
 
 - `S1_LANDING` **nunca** pide datos. Ni nombre, ni RUT, ni teléfono, ni correo.
 - La condición elegida en `S1` **filtra todo** el contenido posterior. No hay contenido genérico.
-- `S6_APOYOS` es inalcanzable sin haber pasado por `S4_CUIDADOS`.
+- El **camino guiado** hacia `S6_APOYOS` pasa siempre por `S4_CUIDADOS`. Es gating de interfaz, no control de acceso: sin login ni sesión, una URL directa al catálogo es alcanzable y no pretendemos impedirlo.
 - Ningún estado emite diagnóstico, prescripción ni ajuste de tratamiento.
 - Todo contenido clínico mostrado lleva fuente citada visible o accesible.
 
