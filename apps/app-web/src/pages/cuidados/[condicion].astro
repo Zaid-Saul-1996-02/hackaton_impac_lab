@@ -1,0 +1,132 @@
+---
+/**
+ * Pantalla 4 · Cuidados — dosificada.
+ *
+ * URL: /cuidados/diabetes y /cuidados/hipertension. Prerenderizada (estática):
+ * esta pantalla es el FALLBACK cuando la IA falla, así que no puede depender
+ * del endpoint de chat ni de ninguna llamada de red.
+ *
+ * Los 5 bloques vienen en el HTML, pero se ve UNO A LA VEZ: el avance es un
+ * ancla (#bloque-N), así que funciona incluso sin JavaScript. El JavaScript
+ * solo agrega memoria de sesión: recordar la condición, guardar por dónde iba
+ * y marcar los cuidados como completos para que se abran los apoyos.
+ *
+ * Al terminar el bloque 5 NO hay confeti: se marca en sessionStorage y se
+ * vuelve al hilo, donde la enfermera dice "te abrí los apoyos".
+ */
+import Base from '../../layouts/Base.astro';
+import BloqueCuidado from '../../components/BloqueCuidado.astro';
+import OtraDuda from '../../components/OtraDuda.astro';
+import {
+  BARRA_HILO,
+  CONDICIONES,
+  ETIQUETA_CONDICION,
+  TOTAL_BLOQUES,
+  esCondicion,
+  obtenerCuidados,
+} from '../../lib/condiciones';
+
+export function getStaticPaths() {
+  return CONDICIONES.map((condicion) => ({ params: { condicion } }));
+}
+
+const parametro = Astro.params.condicion;
+if (!esCondicion(parametro)) {
+  // Inalcanzable: getStaticPaths solo emite las dos condiciones válidas.
+  throw new Error(`Condición desconocida en /cuidados: ${String(parametro)}`);
+}
+const condicion = parametro;
+
+/* Rutas de las otras pantallas. El hilo (brief + menú) y la puerta permanente
+   al chat viven en la misma ruta: /conversacion/<condicion>, la convención que
+   ya usan la landing y la lista de apoyos. Si el equipo la mueve, se cambia
+   AQUÍ y en ningún otro punto de esta pantalla. */
+const RUTA_HILO = `/conversacion/${condicion}`;
+const RUTA_CHAT = RUTA_HILO;
+
+const bloques = obtenerCuidados(condicion);
+---
+
+<Base
+  titulo={`Tus cuidados · ${ETIQUETA_CONDICION[condicion]}`}
+  descripcion={`Los 5 cuidados de ${ETIQUETA_CONDICION[condicion]}, uno a la vez y con su fuente citada. Sin cuenta, sin datos personales.`}
+  barra={BARRA_HILO[condicion]}
+>
+  <div class="contenedor">
+    <div
+      class="lectura cuidados"
+      data-cuidados
+      data-condicion={condicion}
+      data-total={String(TOTAL_BLOQUES)}
+    >
+      <h1 class="solo-lectores">Tus cuidados · {ETIQUETA_CONDICION[condicion]}</h1>
+
+      {
+        bloques.map((bloque) => (
+          <BloqueCuidado
+            bloque={bloque}
+            primero={bloque.indice === 1}
+            ultimo={bloque.indice === TOTAL_BLOQUES}
+            href={bloque.indice === TOTAL_BLOQUES ? RUTA_HILO : `#bloque-${bloque.indice + 1}`}
+          />
+        ))
+      }
+
+      {/* La puerta permanente al chat, en toda pantalla posterior al brief. */}
+      <OtraDuda href={RUTA_CHAT} />
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Memoria de sesión de la pantalla de cuidados. Cero PII: solo la condición
+  // elegida y cuántos bloques leyó. Si no hay sessionStorage, la pantalla
+  // sigue funcionando igual: el avance por ancla no depende de esto.
+  import { esCondicion, TOTAL_BLOQUES } from '../../lib/condiciones';
+  import {
+    guardarCondicion,
+    guardarProgreso,
+    leerProgreso,
+    marcarCuidadosCompletos,
+  } from '../../lib/memoria';
+
+  const raiz = document.querySelector<HTMLElement>('[data-cuidados]');
+
+  if (raiz) {
+    // Quien llega directo por URL a /cuidados/diabetes también deja recordada
+    // su condición: así el pie de memoria y el atajo de reentrada cuadran.
+    const condicion = raiz.dataset.condicion;
+    if (esCondicion(condicion)) guardarCondicion(condicion);
+
+    // Reentrada: si ya venía leyendo y vuelve sin ancla, retoma donde iba.
+    if (!window.location.hash) {
+      const progreso = leerProgreso();
+      if (progreso > 0 && progreso < TOTAL_BLOQUES) {
+        window.location.replace(`#bloque-${progreso + 1}`);
+      }
+    }
+
+    // El avance es explícito: se guarda al tocar "Entendido, sigamos".
+    raiz.addEventListener('click', (evento) => {
+      const objetivo = evento.target;
+      if (!(objetivo instanceof Element)) return;
+
+      const boton = objetivo.closest<HTMLElement>('[data-valor]');
+      if (!boton || !raiz.contains(boton)) return;
+
+      const indice = Number.parseInt(boton.dataset.valor ?? '', 10);
+      if (Number.isNaN(indice)) return;
+
+      guardarProgreso(indice);
+
+      // Bloque 5 terminado: los apoyos quedan abiertos. Sin confeti.
+      if (indice >= TOTAL_BLOQUES) marcarCuidadosCompletos();
+    });
+  }
+</script>
+
+<style>
+  .cuidados {
+    padding-block: var(--esp-3) var(--esp-4);
+  }
+</style>

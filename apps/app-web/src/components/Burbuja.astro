@@ -1,0 +1,36 @@
+---
+/**
+ * Burbuja.astro — un turno del hilo.
+ *
+ * lado="enfermera" → fondo #F2E9DD, alineada a la izquierda (por defecto).
+ * lado="paciente"  → fondo #231C17, texto claro, alineada a la derecha.
+ *
+ * Va SIEMPRE dentro de un contenedor .hilo.
+ * Un AVISO DE LA PÁGINA jamás usa esta burbuja: usa AvisoPagina.astro.
+ */
+export interface Props {
+  /** Quién habla. Por defecto, la enfermera. */
+  lado?: 'enfermera' | 'paciente';
+  /** true en la burbuja que va a recibir el stream: reserva 3 líneas de alto. */
+  reserva?: boolean;
+  /** Clase extra. */
+  clase?: string;
+  /** id del elemento, útil para escribirle el stream desde un script. */
+  id?: string;
+}
+
+const { lado = 'enfermera', reserva = false, clase = '', id } = Astro.props;
+
+const clases = [
+  'burbuja',
+  lado === 'paciente' ? 'burbuja--paciente' : 'burbuja--enfermera',
+  reserva ? 'burbuja--reserva' : '',
+  clase,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<div class={clases} id={id} data-lado={lado}>
+  <slot />
+</div>

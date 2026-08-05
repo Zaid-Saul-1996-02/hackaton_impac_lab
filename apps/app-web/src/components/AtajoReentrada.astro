@@ -1,0 +1,71 @@
+---
+/**
+ * AtajoReentrada.astro — el atajo de vuelta, al pie de la landing.
+ *
+ * Vive SOLO en la landing, debajo de los dos botones, y aparece ÚNICAMENTE si
+ * este navegador recuerda algo de la sesión. Quien llega limpio no lo ve: por
+ * eso se renderiza oculto y un script de cliente lo destapa.
+ *
+ * Cuando no hay memoria no queda ni un hueco: `.oculto` es display:none y el
+ * atributo `hidden` cubre el instante previo a que el CSS esté aplicado.
+ *
+ * El dato recordado a la vista y el control "Borrar lo que recuerda" NO van
+ * aquí: los pinta el pie de `Base.astro` (clases .pie / .pie__memoria /
+ * .pie__borrar), que ya está en toda pantalla con memoria. No se repiten.
+ */
+import BotonRespuesta from './BotonRespuesta.astro';
+
+export interface Props {
+  /** Clase extra para la sección. */
+  clase?: string;
+}
+
+const { clase = '' } = Astro.props;
+---
+
+<section class={`atajo oculto ${clase}`.trim()} data-atajo hidden aria-label="Volver a lo que ya viste">
+  <hr class="separador" />
+
+  <div class="pila pila--8 atajo__cuerpo">
+    <h2 class="titular atajo__titulo">¿Ya pasaste por acá?</h2>
+    <p class="atajo__texto">Si ya conversamos en el consultorio, no hace falta repetirlo.</p>
+  </div>
+
+  <div class="atajo__accion">
+    {/* El href real lo fija el script según la condición recordada. */}
+    <BotonRespuesta variante="reentrada" href="/" id="atajo-enlace">
+      Llévame directo a mis cuidados →
+    </BotonRespuesta>
+  </div>
+</section>
+
+<style>
+  .atajo__cuerpo { margin-top: var(--esp-3); }
+
+  /* Titular 22px peso 600 (el peso y la interlínea vienen de .titular). */
+  .atajo__titulo { font-size: var(--txt-22); }
+
+  .atajo__texto {
+    font-size: var(--txt-17);
+    color: var(--tinta-suave);
+    line-height: var(--lh-cuerpo);
+  }
+
+  .atajo__accion { margin-top: var(--esp-2); }
+</style>
+
+<script>
+  // El atajo solo existe si hay memoria de sesión Y hay una condición elegida:
+  // sin condición no hay destino al que llevar a nadie.
+  import { hayMemoria, leerCondicion } from '../lib/memoria';
+
+  const atajo = document.querySelector<HTMLElement>('[data-atajo]');
+  const condicion = leerCondicion();
+
+  if (atajo && condicion && hayMemoria()) {
+    const enlace = document.querySelector<HTMLAnchorElement>('#atajo-enlace');
+    if (enlace) enlace.href = `/cuidados/${condicion}`;
+    atajo.removeAttribute('hidden');
+    atajo.classList.remove('oculto');
+  }
+</script>

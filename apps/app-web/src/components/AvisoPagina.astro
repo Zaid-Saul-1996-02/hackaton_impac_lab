@@ -1,0 +1,35 @@
+---
+/**
+ * AvisoPagina.astro — la voz del SISTEMA, nunca la de la enfermera.
+ *
+ * REGLA DURA: un mensaje de falla se identifica como del sistema y JAMÁS se
+ * disfraza de respuesta de la IA. Por eso lleva borde rojo y etiqueta propia,
+ * y nunca burbuja beige.
+ *
+ * Uso:
+ *   <AvisoPagina texto="Se cortó la señal y no pude responderte.">
+ *     <p slot="nota" class="nota">Lo importante sí está…</p>
+ *     <BotonRespuesta slot="acciones" variante="contorno">Reintentar</BotonRespuesta>
+ *     <BotonRespuesta slot="acciones" variante="primario" href="/cuidados">Ver mis cuidados</BotonRespuesta>
+ *   </AvisoPagina>
+ */
+export interface Props {
+  /** Texto principal del aviso, 18px. */
+  texto: string;
+  /** Etiqueta en versalitas. Por defecto "AVISO DE LA PÁGINA". */
+  etiqueta?: string;
+  id?: string;
+  clase?: string;
+}
+
+const { texto, etiqueta = 'Aviso de la página', id, clase = '' } = Astro.props;
+---
+
+<section class={['aviso', clase].filter(Boolean).join(' ')} id={id} role="alert">
+  <p class="aviso__etiqueta">{etiqueta}</p>
+  <p class="aviso__texto">{texto}</p>
+  <slot name="nota" />
+  <div class="aviso__acciones">
+    <slot name="acciones" />
+  </div>
+</section>

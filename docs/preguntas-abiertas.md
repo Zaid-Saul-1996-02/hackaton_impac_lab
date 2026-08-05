@@ -16,11 +16,16 @@ Es la pregunta más fácil de hacer y la que hoy no tiene respuesta. Tres camino
 
 - **Integración real** con algún sistema de agendamiento
 - **Derivación asistida**: le decimos exactamente dónde, cómo y con qué pedir la hora, pero la pide él
-- **Simulación en la demo**, declarada como tal
+
 
 **Qué cambia:** si dices "coordinamos hora" y en realidad es lo segundo, un juez lo desarma en una pregunta. Si lo declaras como derivación asistida desde el principio, es honesto y sigue siendo valioso. La opción 1 en día y medio es improbable.
 
 **R:**
+
+- **Integración real** con algún sistema de agendamiento
+- **Derivación asistida**: le decimos exactamente dónde, cómo y con qué pedir la hora, pero la pide él
+
+estamos explorando opciones de integracion con sistemas reales, busca los 5 mas importantes, pero tambien le damos los datos publicos de atencion comuna a comuna en chile
 
 ---
 
@@ -37,6 +42,11 @@ El cierre del pitch cambia entero según a quién le hables:
 
 **R:**
 
+Caja La Araucana** (el partner del Lab)
+mediclic (el partner del Lab)
+sirak (el partner del Lab)
+pero con eso en mente busca competidores de estos adoptantes
+
 ---
 
 ### A3 · ¿Qué se demuestra en vivo, exactamente?
@@ -46,6 +56,8 @@ Tienes 3 minutos y la rúbrica evalúa "funcionamiento demo". No cabe mostrar lo
 **Qué cambia:** el momento más fuerte que tienes es Claude leyendo un documento subido y devolviendo un calendario de controles — prueba el producto y prueba que Claude es el motor, en un solo gesto. Pero si eso no va a estar funcionando, hay que decidir el reemplazo ahora y no la noche antes.
 
 **R:**
+
+estamos construyendo eso
 
 ---
 
@@ -62,6 +74,8 @@ Preguntas concretas:
 
 **R:**
 
+todo esto sera con data mockup
+
 ---
 
 ### A5 · ¿El equipo tiene un profesional de salud?
@@ -71,6 +85,8 @@ Las bases del Lab piden que cada equipo integre al menos un profesional de salud
 **Qué cambia:** si lo tienen, esa persona debe hablar o al menos estar presente en las preguntas — da credibilidad clínica que ningún desarrollador puede dar. Si no lo tienen, hay que saberlo ya.
 
 **R:**
+
+si, patricio pacheco 
 
 ---
 
@@ -86,7 +102,7 @@ El pitch abre con "a alguien le acaban de decir que tiene diabetes". Genérico. 
 
 **Ojo:** si es una persona real, no uses su nombre ni datos reales. Un caso compuesto y declarado como tal funciona igual.
 
-**R:**
+**R:** inventa una
 
 ---
 
@@ -96,7 +112,7 @@ Hoy es "Proyecto Continuidad", que es una descripción, no un nombre.
 
 **Qué cambia:** un nombre le da algo que repetir al jurado, y aparece en la ficha de impacto y en el video. Un nombre en español, corto y que se entienda al escucharlo, vale más que uno ingenioso.
 
-**R:**
+**R:** dame propuestas
 
 ---
 
@@ -108,7 +124,7 @@ Estaba en el flujo documentado y desapareció de los tres pasos actuales. El mat
 
 **Qué cambia:** es probablemente el argumento más potente que tienes y hoy no está en el pitch.
 
-**R:**
+**R:** si entra y necesito que busques en chileatiende
 
 ---
 
@@ -120,7 +136,7 @@ Los KPIs no significan nada sin ella. ¿Qué porcentaje de pacientes recién dia
 
 **Dónde buscarlo:** DEIS, estadísticas del PSCV, evaluaciones de programas gubernamentales. Si no existe públicamente, **decirlo también es una respuesta válida** — "nadie está midiendo esto" es en sí un hallazgo.
 
-**R:**
+**R:** te los doy despues
 
 ---
 
@@ -130,7 +146,7 @@ Todo pitch necesita responder por qué este es el momento. Candidatos: los model
 
 **Qué cambia:** sin esto, la pregunta implícita del jurado es "si es tan obvio, ¿por qué no existe?".
 
-**R:**
+**R:** costo eficiencia, y aumento de casos, te respaldo luego con datos
 
 ---
 
@@ -144,7 +160,7 @@ SMS tiene costo por mensaje. WhatsApp Business API requiere aprobación de plant
 
 **Qué cambia:** si en el pitch prometes cuatro canales y en la demo funciona uno, hay que decir cuál está operativo y cuáles son el roadmap. Prometer WhatsApp sin tenerlo aprobado es riesgoso.
 
-**R:**
+**R:** partiremos por la web, la demo sera via web
 
 ---
 
@@ -155,7 +171,7 @@ Un paciente de 70 años recién diagnosticado fotografiando un documento en el p
 **Qué cambia:** si el usuario real es el hijo o la hija, el copy, el tono y el diseño cambian. Y el pitch también: "acompañamos al paciente y a quien lo cuida" es una historia distinta.
 
 **R:**
-
+paciente sube sus documentos
 ---
 
 ### C3 · ¿Qué pasa con quien no tiene smartphone?
@@ -164,7 +180,7 @@ Es un porcentaje relevante del paciente crónico mayor, y es justo el de mayor r
 
 **Qué cambia:** si tienes una respuesta —aunque sea "el familiar lo escanea", o "por eso los recordatorios salen por SMS, que funciona en cualquier teléfono"— demuestra que pensaste en el usuario real y no en el ideal. Si no la tienes, es la pregunta que te deja mudo.
 
-**R:**
+**R:** dame propuestas, pero es raro hoy que alguien no tenga celular o familiar con celular
 
 ---
 
@@ -174,7 +190,7 @@ Es un porcentaje relevante del paciente crónico mayor, y es justo el de mayor r
 
 **Qué cambia:** la tesis se juega en la detección temprana de descompensación y el contacto proactivo del equipo clínico — eso es el agente 4 y 5, y no está en el pitch. Decidir si se menciona como visión ("esto es la puerta de entrada a X") o si se omite para no prometer de más.
 
-**R:**
+**R:** dame una propuesta
 
 ---
 
@@ -184,7 +200,7 @@ Si alguien escribe o reporta un síntoma de alarma, ¿qué pasa? Hoy no está de
 
 **Qué cambia:** tener una respuesta ("derivamos a consulta inmediata, no gestionamos urgencias") es un guardarraíl que el jurado va a valorar. No tenerla es una vulnerabilidad.
 
-**R:**
+**R:** no existen respuestas de paciente, todo el sistema conversacional es via botones
 
 ---
 
@@ -198,7 +214,7 @@ Toda tu métrica norte depende de esto. ¿Auto-reporte? ¿Integración con el CE
 
 **Qué cambia:** el auto-reporte es débil pero honesto y factible. Sin respuesta, el KPI norte queda sin instrumento de medición y todo el bloque 3 del pitch se cae.
 
-**R:**
+**R:** auto reporte, preguntas sobre como fue su atencion de tipo csat o encuesta post evaluacion
 
 ---
 
@@ -206,7 +222,7 @@ Toda tu métrica norte depende de esto. ¿Auto-reporte? ¿Integración con el CE
 
 **Qué cambia:** la respuesta probable es el momento de entrada —nadie interviene en el minuto del diagnóstico— pero hay que decirla con seguridad y no improvisarla.
 
-**R:**
+**R:** dame propuestas
 
 ---
 
@@ -214,7 +230,7 @@ Toda tu métrica norte depende de esto. ¿Auto-reporte? ¿Integración con el CE
 
 Conecta con A2. Las soluciones ganadoras acceden a evaluación de adopción real vía Caja La Araucana, así que la pregunta va a venir.
 
-**R:**
+**R:** dame propuesta
 
 ---
 
@@ -224,7 +240,7 @@ Un calendario de controles mal extraído es un daño real.
 
 **Qué cambia:** la respuesta correcta es que el paciente confirma lo extraído antes de que se convierta en su plan, y que nada se ejecuta sin esa confirmación. Si eso no está diseñado, hay que diseñarlo — es barato y cierra un flanco.
 
-**R:**
+**R:** dame propuesta
 
 ---
 

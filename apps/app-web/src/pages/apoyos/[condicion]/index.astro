@@ -1,0 +1,99 @@
+---
+/**
+ * Pantalla 5 · Lista de apoyos.
+ *
+ * Llega como el siguiente turno del hilo: primero habla la enfermera y después
+ * le pasa los papeles. Por eso la burbuja de apertura va arriba y las tarjetas
+ * quedan debajo, dentro de la misma columna de lectura.
+ *
+ * REGLAS QUE MANDAN AQUÍ:
+ * - SOLO apoyos de la condición de la URL. No hay contenido genérico.
+ * - El gating es de INTERFAZ, no de acceso: esta URL SIEMPRE responde, haya o
+ *   no completado los cuidados. No se revisa memoria para dejar entrar.
+ * - Todo el catálogo es dato de ejemplo pendiente de verificar y se dice a la
+ *   vista, en el pie de la lista.
+ * - Prerenderizada (output: 'static'): no hay `export const prerender`.
+ */
+import Base from '../../../layouts/Base.astro';
+import Burbuja from '../../../components/Burbuja.astro';
+import BotonRespuesta from '../../../components/BotonRespuesta.astro';
+import OtraDuda from '../../../components/OtraDuda.astro';
+import TarjetaApoyo from '../../../components/TarjetaApoyo.astro';
+import { AVISO_DATOS_EJEMPLO, apoyosDe, documentosConsolidados, totalApoyos } from '../../../lib/apoyos';
+import type { Condicion } from '../../../lib/condiciones';
+import { BARRA_HILO, CONDICIONES, ETIQUETA_CORTA } from '../../../lib/condiciones';
+
+/** Una página por condición. Nada más: las condiciones del MVP son dos. */
+export function getStaticPaths() {
+  return CONDICIONES.map((condicion) => ({ params: { condicion } }));
+}
+
+const condicion = Astro.params.condicion as Condicion;
+
+const apoyos = apoyosDe(condicion);
+const total = totalApoyos(condicion);
+const nombreCorto = ETIQUETA_CORTA[condicion].toLowerCase();
+
+/** Cuántos papeles distintos hay que juntar en total. Va en el atajo al consolidado. */
+const totalPapeles = documentosConsolidados(condicion).length;
+const textoPapeles =
+  totalPapeles === 1
+    ? `1 papel para los ${total} apoyos`
+    : `${totalPapeles} papeles para los ${total} apoyos`;
+---
+
+<Base titulo={`Tus apoyos · ${ETIQUETA_CORTA[condicion]}`} barra={BARRA_HILO[condicion]}>
+  <div class="contenedor">
+    <div class="lectura pila pila--24 lista-apoyos">
+      <div class="hilo">
+        <Burbuja>
+          Te abrí los apoyos. Son {total} para {nombreCorto}.<span class="solo-escritorio">
+            {' '}Toca el que te interese y te digo exactamente qué llevar.</span
+          >
+        </Burbuja>
+      </div>
+
+      <!-- 1 columna en móvil · 2 columnas en >=768. Lo hace .tarjetas, no esta página. -->
+      <ul class="tarjetas">
+        {
+          apoyos.map((apoyo) => (
+            <li>
+              <TarjetaApoyo apoyo={apoyo} condicion={condicion} />
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="nota centrado tabular">{total} en total · {AVISO_DATOS_EJEMPLO}</p>
+
+      <!-- Atajo visible a la vista consolidada: el paciente junta los papeles
+           una sola vez en vez de apoyo por apoyo. -->
+      <div class="botones">
+        <BotonRespuesta href={`/papeles/${condicion}`} variante="contorno" subtitulo={textoPapeles}>
+          Todos los papeles juntos
+        </BotonRespuesta>
+      </div>
+
+      <OtraDuda href={`/conversacion/${condicion}`} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  /* Las tarjetas son una lista: <ul> ya viene sin viñetas desde tokens.css. */
+  .lista-apoyos .tarjetas > li {
+    display: block;
+  }
+
+  /* La segunda frase de la burbuja solo cabe cómoda en escritorio. Único
+     breakpoint permitido: 768px. */
+  .solo-escritorio {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .solo-escritorio {
+      display: inline;
+    }
+  }
+</style>

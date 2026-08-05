@@ -1,0 +1,98 @@
+---
+/**
+ * Base.astro — el marco de TODAS las pantallas.
+ *
+ * Trae: html lang="es-CL", viewport, tokens.css, la barra opcional del hilo,
+ * el slot de contenido y el pie con el control "Borrar lo que recuerda".
+ *
+ * El pie de memoria viene oculto y solo se muestra si este navegador recuerda
+ * algo: quien llega limpio no lo ve.
+ */
+import '../styles/tokens.css';
+
+export interface Props {
+  /** Título de la pestaña. Se le agrega el sufijo del sitio. */
+  titulo: string;
+  /** Meta description. Tiene un valor por defecto sobrio. */
+  descripcion?: string;
+  /** Texto de la barra superior del hilo. Si no viene, no se dibuja barra. */
+  barra?: string;
+  /** false para ocultar el pie de memoria (p. ej. si la pantalla ya lo trae). */
+  mostrarMemoria?: boolean;
+  /** Clase extra para el <main>. */
+  clase?: string;
+}
+
+const {
+  titulo,
+  descripcion = 'Acompañamiento para quien acaba de recibir un diagnóstico crónico. Sin cuenta, sin datos personales.',
+  barra,
+  mostrarMemoria = true,
+  clase = '',
+} = Astro.props;
+---
+
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#FCF7F1" />
+    <meta name="description" content={descripcion} />
+    <meta name="robots" content="noindex" />
+    <title>{titulo}</title>
+  </head>
+  <body>
+    {
+      barra && (
+        <div class="barra-hilo">
+          <div class="contenedor">
+            <div class="lectura">{barra}</div>
+          </div>
+        </div>
+      )
+    }
+
+    <main class={clase}>
+      <slot />
+    </main>
+
+    {
+      mostrarMemoria && (
+        <footer class="pie oculto" id="pie-memoria" data-pie-memoria>
+          <div class="contenedor">
+            <div class="lectura">
+              <p class="pie__memoria">
+                Este navegador recuerda: <strong data-memoria-resumen></strong>.
+              </p>
+              <button type="button" class="pie__borrar" data-borrar-memoria>
+                Borrar lo que recuerda
+              </button>
+            </div>
+          </div>
+        </footer>
+      )
+    }
+
+    <script>
+      // Pie de memoria: solo aparece si hay algo recordado, y muestra el dato
+      // a la vista. Borrar es inmediato y recarga limpio.
+      import { resumenMemoria, borrarMemoria } from '../lib/memoria';
+
+      const pie = document.querySelector<HTMLElement>('[data-pie-memoria]');
+      if (pie) {
+        const resumen = resumenMemoria();
+        const destino = pie.querySelector<HTMLElement>('[data-memoria-resumen]');
+        if (resumen && destino) {
+          destino.textContent = resumen;
+          pie.classList.remove('oculto');
+        }
+
+        pie.querySelector<HTMLElement>('[data-borrar-memoria]')?.addEventListener('click', () => {
+          borrarMemoria();
+          window.location.href = '/';
+        });
+      }
+    </script>
+  </body>
+</html>

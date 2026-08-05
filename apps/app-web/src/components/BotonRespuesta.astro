@@ -1,0 +1,79 @@
+---
+/**
+ * BotonRespuesta.astro — el botón del sitio.
+ *
+ * El paciente avanza SIEMPRE eligiendo, nunca escribiendo: este componente y
+ * los enlaces son la única superficie de entrada que existe. No hay <input>.
+ *
+ * Si recibe `href` renderiza un <a>; si no, un <button>.
+ *
+ * Variantes:
+ *   respuesta   borde 2px sólido, transparente, 19px — respuestas del chat
+ *   primario    fondo #231C17, 23px — "Entendido, sigamos"
+ *   verde       fondo #1F5C4D, 23px — la acción que abre camino
+ *   contorno    borde 2px sólido, 19px — acción secundaria
+ *   bloqueado   borde 2px PUNTEADO, fondo #F7F0E7 — sigue siendo TOCABLE
+ *   landing     fondo #231C17, 30px — los dos botones de la landing
+ *   reentrada   borde 2px sólido, radio 12px — atajo de vuelta
+ *
+ * Máximo ~28 caracteres de texto o se rompe la fila de escritorio.
+ */
+export interface Props {
+  /** Si viene, se renderiza como enlace. */
+  href?: string;
+  /** Estilo del botón. Por defecto "respuesta". */
+  variante?: 'respuesta' | 'primario' | 'verde' | 'contorno' | 'bloqueado' | 'landing' | 'reentrada';
+  /** Segunda línea dentro del botón: "5 bloques cortos · 3 min". */
+  subtitulo?: string;
+  /**
+   * Marca visual de bloqueado SIN quitarle el foco ni el click: el candado
+   * responde con otro mensaje del hilo, nunca es un elemento muerto.
+   */
+  bloqueado?: boolean;
+  /** Valor que viaja en data-valor. Útil para leer la elección en un script. */
+  valor?: string;
+  id?: string;
+  clase?: string;
+  /** type del <button>. Por defecto "button". */
+  tipo?: 'button' | 'submit';
+}
+
+const {
+  href,
+  variante = 'respuesta',
+  subtitulo,
+  bloqueado = false,
+  valor,
+  id,
+  clase = '',
+  tipo = 'button',
+} = Astro.props;
+
+const clases = ['boton', `boton--${variante}`, clase].filter(Boolean).join(' ');
+---
+
+{
+  href ? (
+    <a
+      class={clases}
+      href={href}
+      id={id}
+      data-valor={valor}
+      aria-disabled={bloqueado ? 'true' : undefined}
+    >
+      <span class="boton__texto"><slot /></span>
+      {subtitulo && <span class="boton__sub">{subtitulo}</span>}
+    </a>
+  ) : (
+    <button
+      class={clases}
+      type={tipo}
+      id={id}
+      data-valor={valor}
+      aria-disabled={bloqueado ? 'true' : undefined}
+    >
+      <span class="boton__texto"><slot /></span>
+      {subtitulo && <span class="boton__sub">{subtitulo}</span>}
+    </button>
+  )
+}

@@ -1,0 +1,252 @@
+---
+/**
+ * Pantalla 7 · Documentos consolidados — "los papeles".
+ *
+ * La lista deduplicada de TODO lo que le van a pedir en los 6 apoyos, con el
+ * detalle de formato exacto y en cuántos apoyos se lo piden.
+ *
+ * 🚫 REGLA DURA: la web LISTA papeles. No los guarda, no los fotografía y no
+ * los sube. Guardarlos sería PII y es causal de descalificación. Lo único que
+ * se recuerda es el ☑, y vive en la memoria de sesión de este navegador.
+ *
+ * Es la ÚNICA pantalla que abre a 900px y dos columnas en escritorio: es la
+ * excepción declarada al ancho austero del resto del sitio.
+ *
+ * Prerenderizada (output static): no hay nada que decidir en el servidor.
+ */
+import Base from '../../layouts/Base.astro';
+import BotonRespuesta from '../../components/BotonRespuesta.astro';
+import OtraDuda from '../../components/OtraDuda.astro';
+import { CONDICIONES, ETIQUETA_CONDICION, esCondicion } from '../../lib/condiciones';
+import type { Condicion } from '../../lib/condiciones';
+import {
+  AVISO_DATOS_EJEMPLO,
+  bajadaConsolidado,
+  documentosConsolidados,
+  tituloConsolidado,
+} from '../../lib/apoyos';
+
+/** Una página por condición. El contenido cambia completo: no hay genérico. */
+export function getStaticPaths() {
+  return CONDICIONES.map((condicion) => ({ params: { condicion } }));
+}
+
+const parametro = Astro.params.condicion;
+const condicion: Condicion = esCondicion(parametro) ? parametro : 'diabetes';
+
+const papeles = documentosConsolidados(condicion);
+const titulo = tituloConsolidado(condicion);
+const bajada = bajadaConsolidado(condicion);
+---
+
+<Base
+  titulo={`${titulo} — ${ETIQUETA_CONDICION[condicion]}`}
+  descripcion="La lista de papeles que te van a pedir en los apoyos, sin repetirse. Esta página no guarda nada."
+>
+  <!-- .contenedor + .ancho-documentos: el padding del contenedor, pero abierto
+       a 900px. Es la excepción de la pantalla 7, no una regla nueva. -->
+  <div class="contenedor ancho-documentos">
+    <header class="encabezado pila pila--8">
+      <p class="meta">{ETIQUETA_CONDICION[condicion]} · {AVISO_DATOS_EJEMPLO}</p>
+      <h1 class="titular titular--papeles">{titulo}</h1>
+      <p class="bajada">{bajada}</p>
+    </header>
+
+    <p class="nota conteo tabular" aria-live="polite" data-conteo>
+      Marcados: 0 de {papeles.length}
+    </p>
+
+    <!-- En escritorio esta lista pasa a DOS columnas, gap 0 40px. -->
+    <ul class="documentos-consolidados papeles">
+      {
+        papeles.map((papel) => (
+          <li class="papel">
+            <button
+              type="button"
+              class="papel__toque"
+              data-papel={papel.clave}
+              aria-pressed="false"
+            >
+              <span class="papel__nombre">
+                <span class="papel__caja" aria-hidden="true">☐</span>
+                <span class="papel__texto">{papel.nombre}</span>
+              </span>
+              <span class="papel__detalle tabular">{papel.lineaDetalle}</span>
+              {/* En qué apoyos se lo van a pedir: por eso vale la pena juntarlo una sola vez. */}
+              <span class="papel__apoyos">Te lo piden en: {papel.apoyos.join(' · ')}</span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="cierre pila pila--24">
+      <p class="nota">
+        Marcar un papel es solo una ayuda para ti: queda en esta pestaña y se
+        olvida al cerrarla. La página no los sube, no los fotografía y no los
+        guarda en ninguna parte.
+      </p>
+
+      <p class="fuente-citada">
+        Fuente: catálogo de apoyos del proyecto. Todas las entradas están
+        pendientes de verificar contra fuente oficial (minsal.cl · fonasa.cl).
+        Antes de ir, confirma en el mesón qué te piden exactamente.
+      </p>
+
+      <div class="botones">
+        <BotonRespuesta href={`/apoyos/${condicion}`} variante="contorno">
+          Volver a los apoyos
+        </BotonRespuesta>
+      </div>
+
+      <OtraDuda />
+    </div>
+  </div>
+</Base>
+
+<style>
+  /* El encabezado NO se ensancha con el contenedor: la lectura larga se lee
+     mal. El ancho extra de la pantalla 7 es para la lista, no para el texto. */
+  .encabezado {
+    max-width: var(--ancho-lectura);
+    padding-top: var(--esp-4);
+  }
+
+  .titular--papeles {
+    font-size: var(--txt-28);
+  }
+
+  .bajada {
+    font-size: var(--txt-17);
+    line-height: var(--lh-cuerpo);
+    color: var(--tinta-suave);
+  }
+
+  .conteo {
+    margin-top: var(--esp-3);
+  }
+
+  .papeles {
+    margin-top: var(--esp-1);
+  }
+
+  /* Cada papel es una fila con borde superior. Sin fondo: el bloque de tinta
+     sólida está reservado al detalle de un apoyo. */
+  .papel {
+    border-top: 1px solid var(--separador);
+  }
+
+  .papel__toque {
+    display: grid;
+    gap: 0.125rem;
+    width: 100%;
+    min-height: var(--tap-min);
+    padding-block: 0.8125rem; /* 13px — valor literal del spec de esta pantalla */
+    text-align: left;
+    color: var(--tinta);
+  }
+
+  .papel__nombre {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: var(--txt-21);
+    font-weight: var(--peso-fuerte);
+    line-height: 1.3;
+  }
+
+  .papel__caja {
+    flex: 0 0 auto;
+  }
+
+  .papel__detalle {
+    font-size: var(--txt-17);
+    line-height: 1.4;
+    color: var(--tinta-cuerpo);
+  }
+
+  /* Tercera línea: SOLO en escritorio. En móvil la fila se queda con formato +
+     "la piden en N de M", que es lo que se necesita para juntar el papel; los
+     nombres de los 6 apoyos harían de esta fila un párrafo y se perdería la
+     lectura de checklist. Quien quiera el detalle lo tiene en cada apoyo. */
+  .papel__apoyos {
+    display: none;
+    font-size: var(--txt-17);
+    line-height: 1.4;
+    color: var(--tinta-suave);
+  }
+
+  /* Marcado ☑: se tacha suave, igual que en el detalle del apoyo. Sin animación. */
+  .papel__toque[aria-pressed='true'] .papel__texto {
+    text-decoration: line-through;
+  }
+  .papel__toque[aria-pressed='true'] .papel__nombre,
+  .papel__toque[aria-pressed='true'] .papel__detalle,
+  .papel__toque[aria-pressed='true'] .papel__apoyos {
+    opacity: 0.6;
+  }
+
+  .cierre {
+    margin-top: var(--esp-4);
+    max-width: var(--ancho-lectura);
+  }
+
+  /* ÚNICO breakpoint. Aquí la lista pasa a dos columnas (la regla vive en
+     tokens.css) y el titular crece. Nada más se reorganiza. */
+  @media (min-width: 768px) {
+    .titular--papeles {
+      font-size: var(--txt-40);
+    }
+
+    .papel__apoyos {
+      display: block;
+      margin-top: 0.125rem;
+    }
+
+    /* Los dos papeles más repetidos abren la lista con borde grueso: son los
+       que hay que juntar sí o sí. */
+    .papel:nth-child(-n + 2) {
+      border-top: 2px solid var(--tinta);
+    }
+  }
+</style>
+
+<script>
+  // Marcado ☐/☑ en memoria de sesión, con la MISMA clave que usa el detalle
+  // del apoyo: marcar la cédula aquí la deja marcada allá. Nada sale del
+  // navegador y todo se olvida al cerrar la pestaña.
+  import { documentoMarcado, alternarDocumento } from '../../lib/memoria';
+
+  const filas = document.querySelectorAll<HTMLButtonElement>('[data-papel]');
+  const conteo = document.querySelector<HTMLElement>('[data-conteo]');
+
+  function pintar(boton: HTMLButtonElement, marcado: boolean) {
+    boton.setAttribute('aria-pressed', marcado ? 'true' : 'false');
+    const caja = boton.querySelector<HTMLElement>('.papel__caja');
+    if (caja) caja.textContent = marcado ? '☑' : '☐';
+  }
+
+  function actualizarConteo() {
+    if (!conteo) return;
+    let marcados = 0;
+    for (const fila of filas) {
+      if (fila.getAttribute('aria-pressed') === 'true') marcados += 1;
+    }
+    conteo.textContent =
+      marcados === filas.length && filas.length > 0
+        ? `Los tienes todos: ${marcados} de ${filas.length}`
+        : `Marcados: ${marcados} de ${filas.length}`;
+  }
+
+  for (const fila of filas) {
+    const clave = fila.dataset.papel;
+    if (!clave) continue;
+    pintar(fila, documentoMarcado(clave));
+    fila.addEventListener('click', () => {
+      pintar(fila, alternarDocumento(clave));
+      actualizarConteo();
+    });
+  }
+
+  actualizarConteo();
+</script>

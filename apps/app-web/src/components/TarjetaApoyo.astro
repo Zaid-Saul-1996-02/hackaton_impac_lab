@@ -1,0 +1,49 @@
+---
+/**
+ * TarjetaApoyo.astro — una tarjeta de la lista de apoyos (pantalla 5).
+ *
+ * Es un <a>: toda la tarjeta es el área táctil y lleva a la URL propia del
+ * apoyo, que es compartible por WhatsApp.
+ *
+ * Las cuatro líneas del spec, en este orden y sin agregar una quinta:
+ *   1 · institución · tipo        15px --tinta-suave (sans)
+ *   2 · nombre del programa       22px / 26px en escritorio, peso 600
+ *   3 · beneficio en una línea    18px --tinta-cuerpo
+ *   4 · "Necesitas N documentos"  16px --aviso
+ *
+ * La línea 4 es el dato que decide si vale la pena entrar: es la fricción real
+ * del mesón. Por eso va en la tarjeta y no escondida en el detalle.
+ *
+ * Todas las clases vienen de tokens.css. Este componente no inventa estilos.
+ */
+import type { Apoyo } from '../lib/apoyos';
+import { conteoDocumentos, metaApoyo } from '../lib/apoyos';
+import type { Condicion } from '../lib/condiciones';
+
+export interface Props {
+  /** El apoyo a mostrar. */
+  apoyo: Apoyo;
+  /** Condición de la URL: la tarjeta nunca se sale de la condición elegida. */
+  condicion: Condicion;
+  clase?: string;
+}
+
+const { apoyo, condicion, clase = '' } = Astro.props;
+
+/** URL propia y compartible del detalle. */
+const href = `/apoyos/${condicion}/${apoyo.slug}`;
+---
+
+<a class={['tarjeta', clase].filter(Boolean).join(' ')} href={href}>
+  <span class="tarjeta__meta">{metaApoyo(apoyo)}</span>
+  <span class="tarjeta__titulo">{apoyo.nombre}</span>
+  <span class="tarjeta__beneficio">{apoyo.resumen}</span>
+  <span class="tarjeta__documentos tabular">{conteoDocumentos(apoyo)}</span>
+</a>
+
+<style>
+  /* Los <span> de las clases del contrato tienen que apilarse como bloques. */
+  .tarjeta > span {
+    display: block;
+  }
+</style>

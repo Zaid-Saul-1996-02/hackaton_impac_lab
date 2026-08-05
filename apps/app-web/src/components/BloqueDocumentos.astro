@@ -1,0 +1,152 @@
+---
+/**
+ * BloqueDocumentos.astro — el ÚNICO bloque de tinta sólida del sitio.
+ *
+ * Si aparece algo negro, es un papel que tienes que llevar.
+ *
+ * Va INMEDIATAMENTE DESPUÉS DEL TÍTULO y ANTES DE CUALQUIER PROSA en el
+ * detalle de un apoyo. Nunca en columna secundaria, ni siquiera en escritorio.
+ *
+ * Tocar un ítem lo marca ☑ SOLO en memoria de sesión. La web no guarda, no
+ * fotografía y no sube documentos: eso sería PII.
+ */
+import type { DocumentoRequerido } from '../lib/apoyos';
+import { claveDocumento } from '../lib/apoyos';
+
+export interface Props {
+  /** Los papeles a llevar, con su detalle de formato. */
+  documentos: DocumentoRequerido[];
+  /** Línea de vigencia. Si no viene, no se dibuja el separador. */
+  vigencia?: string;
+  /** Etiqueta en versalitas. Por defecto la del spec. */
+  etiqueta?: string;
+  clase?: string;
+}
+
+const {
+  documentos,
+  vigencia,
+  etiqueta = 'Lo que tienes que llevar',
+  clase = '',
+} = Astro.props;
+---
+
+<section class={['tinta-solida', 'documentos', clase].filter(Boolean).join(' ')}>
+  <p class="tinta-solida__etiqueta">{etiqueta}</p>
+
+  <ul class="documentos__lista">
+    {
+      documentos.map((documento) => (
+        <li>
+          <button
+            type="button"
+            class="documentos__item"
+            data-documento={claveDocumento(documento.nombre)}
+            aria-pressed="false"
+          >
+            <span class="documentos__caja" aria-hidden="true">☐</span>
+            <span class="documentos__texto">
+              <span class="documentos__nombre">{documento.nombre}</span>
+              <span class="documentos__formato">{documento.formato}</span>
+            </span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    vigencia && (
+      <p class="documentos__vigencia tinta-solida__separador">{vigencia}</p>
+    )
+  }
+</section>
+
+<style>
+  .documentos__lista {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .documentos__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    width: 100%;
+    min-height: var(--tap-min);
+    padding: 0.25rem 0;
+    color: var(--papel);
+    text-align: left;
+  }
+
+  .documentos__caja {
+    font-size: var(--txt-20);
+    line-height: 1.35;
+    flex: 0 0 auto;
+  }
+
+  .documentos__texto {
+    display: block;
+  }
+
+  .documentos__nombre {
+    display: block;
+    font-family: var(--fuente-serif);
+    font-size: var(--txt-20);
+    line-height: 1.35;
+  }
+
+  .documentos__formato {
+    display: block;
+    font-family: var(--fuente-serif);
+    font-size: var(--txt-16);
+    line-height: 1.35;
+    opacity: 0.8;
+    margin-top: 0.125rem;
+  }
+
+  /* Marcado: se tacha suave y baja el peso visual. Sin animación. */
+  .documentos__item[aria-pressed='true'] .documentos__nombre {
+    text-decoration: line-through;
+    opacity: 0.65;
+  }
+  .documentos__item[aria-pressed='true'] .documentos__formato {
+    opacity: 0.55;
+  }
+
+  .documentos__vigencia {
+    font-family: var(--fuente-serif);
+    font-size: var(--txt-17);
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* El foco dentro de la tinta usa el borde interno para no perderse. */
+  .documentos__item:focus-visible {
+    outline: var(--foco-ancho) solid var(--papel);
+    outline-offset: var(--foco-offset);
+  }
+</style>
+
+<script>
+  // Marcado ☐/☑ en memoria de sesión. Nada sale del navegador.
+  import { documentoMarcado, alternarDocumento } from '../lib/memoria';
+
+  const items = document.querySelectorAll<HTMLButtonElement>('[data-documento]');
+
+  function pintar(boton: HTMLButtonElement, marcado: boolean) {
+    boton.setAttribute('aria-pressed', marcado ? 'true' : 'false');
+    const caja = boton.querySelector<HTMLElement>('.documentos__caja');
+    if (caja) caja.textContent = marcado ? '☑' : '☐';
+  }
+
+  for (const boton of items) {
+    const clave = boton.dataset.documento;
+    if (!clave) continue;
+    pintar(boton, documentoMarcado(clave));
+    boton.addEventListener('click', () => {
+      pintar(boton, alternarDocumento(clave));
+    });
+  }
+</script>

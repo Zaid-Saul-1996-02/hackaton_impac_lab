@@ -1,0 +1,38 @@
+---
+/**
+ * OtraDuda.astro — la puerta permanente al chat.
+ *
+ * Va al pie de TODA pantalla posterior al brief. Es un enlace, no un modal.
+ */
+export interface Props {
+  /** Destino. Por defecto vuelve al hilo. */
+  href?: string;
+  /** Texto. Por defecto el del spec. */
+  texto?: string;
+  clase?: string;
+}
+
+const { href = '/chat', texto = '💬 Tengo otra duda', clase = '' } = Astro.props;
+---
+
+<a class={['otra-duda', clase].filter(Boolean).join(' ')} href={href}>{texto}</a>
+
+<style>
+  /* Estilo propio: es más apagado que un botón de acción, a propósito. */
+  .otra-duda {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: var(--tap-min);
+    border: 2px solid var(--borde-apagado);
+    border-radius: var(--radio-burbuja);
+    padding: 0.875rem; /* 14px */
+    font-family: var(--fuente-serif);
+    font-size: var(--txt-18);
+    color: var(--tinta-suave);
+    text-align: center;
+    text-decoration: none;
+    margin-top: var(--esp-3);
+  }
+</style>

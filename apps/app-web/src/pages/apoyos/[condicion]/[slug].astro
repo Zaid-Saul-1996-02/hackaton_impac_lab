@@ -1,0 +1,200 @@
+---
+/**
+ * Pantalla 6 · Detalle de un apoyo. URL PROPIA Y COMPARTIBLE.
+ *
+ * El orden de esta página no es negociable:
+ *   meta → título → BLOQUE DE TINTA (documentos + vigencia) → prosa.
+ *
+ * DOCUMENTOS va INMEDIATAMENTE DESPUÉS DEL TÍTULO y ANTES DE CUALQUIER PROSA,
+ * y nunca en columna secundaria, ni siquiera en escritorio: en escritorio esto
+ * sigue siendo UNA columna de 640px. Si aparece algo negro en el sitio, es un
+ * papel que hay que llevar.
+ *
+ * Los 8 campos del brief están todos:
+ *   INSTITUCIÓN y TIPO → la meta      BENEFICIO · REQUISITOS · DÓNDE → la prosa
+ *   DOCUMENTOS y VIGENCIA → la tinta  FUENTE → el pie del contenido
+ *
+ * Todo el catálogo es dato de ejemplo pendiente de verificar contra fuente
+ * oficial, y se dice a la vista en la línea de fuente.
+ *
+ * 🚫 La página LISTA los papeles. No los guarda, no los fotografía, no los
+ * sube. El ☑ vive solo en memoria de sesión.
+ */
+import Base from '../../../layouts/Base.astro';
+import BloqueDocumentos from '../../../components/BloqueDocumentos.astro';
+import BotonRespuesta from '../../../components/BotonRespuesta.astro';
+import OtraDuda from '../../../components/OtraDuda.astro';
+import { APOYOS, AVISO_DATOS_EJEMPLO, apoyoPorSlug, metaApoyo } from '../../../lib/apoyos';
+import type { Condicion } from '../../../lib/condiciones';
+import { BARRA_HILO, CONDICIONES, ETIQUETA_CORTA } from '../../../lib/condiciones';
+
+/**
+ * Una URL por (condición, apoyo). Solo se generan las combinaciones que
+ * existen de verdad: un apoyo nunca aparece bajo una condición a la que no
+ * aplica.
+ */
+export function getStaticPaths() {
+  return CONDICIONES.flatMap((condicion) =>
+    APOYOS.filter((apoyo) => apoyo.condiciones.includes(condicion)).map((apoyo) => ({
+      params: { condicion, slug: apoyo.slug },
+    })),
+  );
+}
+
+const condicion = Astro.params.condicion as Condicion;
+const apoyo = apoyoPorSlug(Astro.params.slug as string)!;
+
+/** Texto que viaja en el mensaje de WhatsApp. La URL la pega el script. */
+const textoCompartir = `${apoyo.nombre}. Esto es lo que hay que llevar:`;
+
+/**
+ * Fallback sin JavaScript: comparte la ruta del apoyo. Con JavaScript, el
+ * script de abajo la reemplaza por la URL completa de la barra de direcciones,
+ * que es la que el otro puede abrir.
+ */
+const rutaApoyo = `/apoyos/${condicion}/${apoyo.slug}`;
+const hrefWhatsApp = `https://wa.me/?text=${encodeURIComponent(`${textoCompartir} ${rutaApoyo}`)}`;
+---
+
+<Base
+  titulo={`${apoyo.nombre} · ${ETIQUETA_CORTA[condicion]}`}
+  descripcion={`${apoyo.resumen}. Qué papeles pedir y dónde ir. Sin cuenta, sin datos personales.`}
+  barra={BARRA_HILO[condicion]}
+>
+  <div class="contenedor">
+    <div class="lectura pila pila--24 detalle">
+      <!-- INSTITUCIÓN · TIPO (campos 1 y 2 de 8) -->
+      <header class="pila pila--8">
+        <p class="tarjeta__meta">{metaApoyo(apoyo)}</p>
+        <h1 class="titular">{apoyo.nombre}</h1>
+      </header>
+
+      <!--
+        DOCUMENTOS y VIGENCIA (campos 5 y 6 de 8).
+        Va aquí y en ningún otro lado: primero el papel, después la explicación.
+      -->
+      <BloqueDocumentos documentos={apoyo.documentos} vigencia={apoyo.vigencia} />
+
+      <!-- BENEFICIO · REQUISITOS · DÓNDE (campos 3, 4 y 7 de 8) -->
+      <div class="prosa pila">
+        <p><strong>Beneficio.</strong> {apoyo.beneficio}</p>
+
+        <div>
+          <p><strong>Requisitos.</strong></p>
+          <ul class="prosa__lista">
+            {apoyo.requisitos.map((requisito) => <li>{requisito}</li>)}
+          </ul>
+        </div>
+
+        <p><strong>Dónde.</strong> {apoyo.donde}</p>
+
+        {
+          apoyo.advertencia && (
+            <p class="advertencia">
+              <strong>Ojo con esto.</strong> {apoyo.advertencia}
+            </p>
+          )
+        }
+      </div>
+
+      <!-- FUENTE (campo 8 de 8). Ninguna entrada está verificada todavía. -->
+      <p class="nota">
+        {
+          apoyo.fuente.url ? (
+            <a class="enlace-fuente" href={apoyo.fuente.url} target="_blank" rel="noopener noreferrer">
+              {apoyo.fuente.texto} ↗
+            </a>
+          ) : (
+            <span>{apoyo.fuente.texto}</span>
+          )
+        }
+        {' · '}{AVISO_DATOS_EJEMPLO}
+      </p>
+
+      <div class="botones">
+        <BotonRespuesta
+          href={hrefWhatsApp}
+          variante="contorno"
+          id="boton-whatsapp"
+          valor={textoCompartir}
+        >
+          Mandar por WhatsApp
+        </BotonRespuesta>
+
+        <BotonRespuesta href={`/apoyos/${condicion}`} variante="contorno">
+          ← Volver a los apoyos
+        </BotonRespuesta>
+      </div>
+
+      <OtraDuda href={`/conversacion/${condicion}`} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  /* Prosa del detalle: 19px, interlínea 1.5, --tinta-cuerpo. Los rótulos de
+     los campos van en 600 dentro del mismo párrafo, como en el spec. */
+  .prosa {
+    font-size: var(--txt-19);
+    line-height: var(--lh-cuerpo);
+    color: var(--tinta-cuerpo);
+  }
+
+  .prosa strong {
+    color: var(--tinta);
+  }
+
+  /* Los <ul> vienen sin viñetas desde tokens.css: se las devolvemos a mano
+     para no depender de list-style. */
+  .prosa__lista {
+    display: grid;
+    gap: var(--esp-1);
+    margin-top: var(--esp-1);
+  }
+
+  .prosa__lista > li {
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .prosa__lista > li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--tinta-suave);
+  }
+
+  /* Advertencia del catálogo. NO es un aviso de la página (esos son errores
+     del sistema y llevan borde rojo y etiqueta propia): esto es contenido, y
+     por eso se queda en la prosa, solo marcado en el color de aviso. */
+  .advertencia {
+    font-size: var(--txt-17);
+    color: var(--aviso);
+  }
+
+  .advertencia strong {
+    color: var(--aviso);
+  }
+
+  /* La fuente es un enlace: le damos alto tocable sin sacarla del renglón. */
+  .enlace-fuente {
+    display: inline-block;
+    padding-block: var(--esp-1);
+  }
+</style>
+
+<script>
+  // "Mandar por WhatsApp" comparte la URL PROPIA de este apoyo, la que está en
+  // la barra de direcciones. Sin JavaScript el enlace ya trae la ruta como
+  // fallback; con JavaScript queda la dirección completa, que es la que el otro
+  // puede abrir.
+  //
+  // No se manda nada al servidor y no se lee ningún dato del paciente: solo se
+  // arma un texto con el nombre del apoyo y su dirección pública.
+  const boton = document.querySelector<HTMLAnchorElement>('#boton-whatsapp');
+
+  if (boton) {
+    const texto = boton.dataset.valor ?? '';
+    boton.href = `https://wa.me/?text=${encodeURIComponent(`${texto} ${window.location.href}`)}`;
+  }
+</script>

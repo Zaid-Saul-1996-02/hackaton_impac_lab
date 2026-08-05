@@ -1,0 +1,403 @@
+---
+/**
+ * Conversacion.astro — el hilo. Pantallas 2 y 3 del spec, en la misma página.
+ *
+ * "El sitio entero es una conversación que se va llenando de cosas concretas,
+ *  y el paciente avanza siempre eligiendo, nunca escribiendo."
+ *
+ * NO EXISTE <input> NI <textarea> EN ESTE ARCHIVO. Es la restricción central:
+ * elimina la única superficie por donde entrarían datos personales, elimina el
+ * teclado y elimina el "no sé qué escribirle".
+ *
+ * El menú de 3 no es otra pantalla: llega como el SIGUIENTE TURNO DEL HILO.
+ * Y el candado responde con OTRA BURBUJA de la enfermera, nunca con un modal.
+ */
+import Burbuja from './Burbuja.astro';
+import BotonRespuesta from './BotonRespuesta.astro';
+import AvisoPagina from './AvisoPagina.astro';
+import { BARRA_HILO, TOTAL_BLOQUES, type Condicion } from '../lib/condiciones';
+
+export interface Props {
+  condicion: Condicion;
+}
+
+const { condicion } = Astro.props;
+---
+
+<section class="lectura" data-hilo data-condicion={condicion}>
+  <p class="barra-hilo">{BARRA_HILO[condicion]}</p>
+
+  {/* Aviso de modo simulado. Oculto salvo que el endpoint diga que lo está. */}
+  <div id="aviso-simulado" class="oculto" style="margin-top: var(--esp-2)">
+    <AvisoPagina
+      etiqueta="AVISO DE LA PÁGINA"
+      texto="Esta conversación está simulada: no hay una API key de Claude configurada, así que el texto viene de un guion de ejemplo y no de la IA. El resto del sitio funciona igual."
+    />
+  </div>
+
+  {/* El hilo. Se llena desde el script: la enfermera habla primero y sola. */}
+  <div id="hilo" class="hilo" style="margin-top: var(--esp-3)" aria-live="polite" aria-atomic="false"></div>
+
+  {/* Zona de acciones: botones de respuesta, o el menú de 3, o un aviso. */}
+  <div id="acciones"></div>
+</section>
+
+<script>
+  import {
+    guardarCondicion,
+    marcarCuidadosCompletos,
+    cuidadosCompletos,
+  } from '../lib/memoria';
+
+  const raiz = document.querySelector<HTMLElement>('[data-hilo]');
+  if (raiz) {
+    const condicion = raiz.dataset.condicion as 'diabetes' | 'hipertension';
+    const hilo = document.getElementById('hilo')!;
+    const acciones = document.getElementById('acciones')!;
+    const avisoSimulado = document.getElementById('aviso-simulado')!;
+
+    guardarCondicion(condicion);
+
+    /** El hilo tal como lo ve el endpoint. Vive solo en memoria de la página. */
+    const mensajes: { rol: 'enfermera' | 'paciente'; texto: string }[] = [];
+    let turno = 0;
+
+    /* ------------------------------------------------------------------
+       Utilidades de render
+       --------------------------------------------------------------- */
+
+    function burbujaEnfermera(): HTMLElement {
+      const el = document.createElement('div');
+      // Reserva 3 líneas de alto: el layout no debe saltar cuando llegue el texto.
+      el.className = 'burbuja burbuja--enfermera burbuja--reserva';
+      hilo.appendChild(el);
+      return el;
+    }
+
+    function burbujaPaciente(texto: string) {
+      const el = document.createElement('div');
+      el.className = 'burbuja burbuja--paciente';
+      el.textContent = texto;
+      hilo.appendChild(el);
+    }
+
+    function limpiarAcciones() {
+      acciones.replaceChildren();
+    }
+
+    /** Los puntos de escritura, mientras esperamos el primer token. */
+    function escribiendo(): HTMLElement {
+      const el = document.createElement('div');
+      el.className = 'burbuja burbuja--enfermera';
+      el.innerHTML =
+        '<span class="escribiendo" role="status" aria-label="Escribiendo">' +
+        '<span class="escribiendo__punto"></span>' +
+        '<span class="escribiendo__punto"></span>' +
+        '<span class="escribiendo__punto"></span></span>';
+      hilo.appendChild(el);
+      return el;
+    }
+
+    function fraseDeEspera() {
+      const el = document.createElement('p');
+      el.className = 'esperando';
+      el.id = 'frase-espera';
+      // Escrita para ESTE momento. No es un spinner genérico.
+      el.textContent = 'Dame un segundo, estoy leyendo lo que te dijeron…';
+      acciones.appendChild(el);
+    }
+
+    function notaBotones() {
+      const el = document.createElement('p');
+      el.className = 'nota-apagada';
+      el.style.marginTop = 'var(--esp-2)';
+      el.textContent = 'Los botones aparecen cuando ella termina de hablar.';
+      acciones.appendChild(el);
+    }
+
+    /* ------------------------------------------------------------------
+       Avisos de la página. Borde rojo y etiqueta propia: JAMÁS se confunden
+       con la voz de la enfermera, y nunca son una burbuja beige.
+       --------------------------------------------------------------- */
+
+    function aviso(texto: string, botones: { texto: string; alHacerClic: () => void; primario?: boolean }[]) {
+      limpiarAcciones();
+      const caja = document.createElement('div');
+      caja.className = 'aviso';
+      caja.setAttribute('role', 'alert');
+
+      const etiqueta = document.createElement('p');
+      etiqueta.className = 'aviso__etiqueta';
+      etiqueta.textContent = 'AVISO DE LA PÁGINA';
+      caja.appendChild(etiqueta);
+
+      const cuerpo = document.createElement('p');
+      cuerpo.className = 'aviso__texto';
+      cuerpo.textContent = texto;
+      caja.appendChild(cuerpo);
+
+      const fila = document.createElement('div');
+      fila.className = 'aviso__acciones';
+      for (const b of botones) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'boton ' + (b.primario ? 'boton--primario' : 'boton--contorno');
+        btn.textContent = b.texto;
+        btn.addEventListener('click', b.alHacerClic);
+        fila.appendChild(btn);
+      }
+      caja.appendChild(fila);
+      acciones.appendChild(caja);
+    }
+
+    function irACuidados() {
+      window.location.href = `/cuidados/${condicion}`;
+    }
+
+    /** Error de red: no es su teléfono, es la conexión de acá. */
+    function avisoRed() {
+      aviso(
+        'Se cortó la señal y no pude responderte. No es tu teléfono, es la conexión de acá.',
+        [
+          { texto: 'Reintentar', alHacerClic: () => pedirTurno() },
+          { texto: 'Ver mis cuidados sin conversar', alHacerClic: irACuidados, primario: true },
+        ],
+      );
+    }
+
+    /**
+     * La IA falla. Regla dura del spec: el fallback es SALTAR el brief, nunca
+     * simularlo. No se inventa una respuesta ni se disfraza de la enfermera.
+     */
+    function avisoIA() {
+      limpiarAcciones();
+      const caja = document.createElement('div');
+      caja.className = 'aviso';
+      caja.setAttribute('role', 'alert');
+      caja.innerHTML =
+        '<p class="aviso__etiqueta">AVISO DE LA PÁGINA</p>' +
+        '<p class="aviso__texto">La conversación no está funcionando y no te vamos a inventar una respuesta.</p>' +
+        '<p class="nota" style="margin-top: var(--esp-1)">Lo importante sí está: lo escribieron personas y tiene la fuente citada.</p>';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'boton boton--verde';
+      btn.style.marginTop = 'var(--esp-2)';
+      btn.textContent = 'Ir a mis cuidados';
+      btn.addEventListener('click', irACuidados);
+      caja.appendChild(btn);
+      acciones.appendChild(caja);
+    }
+
+    /* ------------------------------------------------------------------
+       Botones de respuesta — llegan AL FINAL DEL STREAM, para que la
+       persona no elija antes de leer.
+       --------------------------------------------------------------- */
+
+    function mostrarRespuestas(respuestas: string[], ultimo: boolean) {
+      limpiarAcciones();
+      const caja = document.createElement('div');
+      caja.className = 'respuestas';
+
+      for (const texto of respuestas) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'boton boton--respuesta';
+        btn.textContent = texto;
+        btn.addEventListener('click', () => {
+          burbujaPaciente(texto);
+          mensajes.push({ rol: 'paciente', texto });
+          if (ultimo) mostrarMenu();
+          else pedirTurno();
+        });
+        caja.appendChild(btn);
+      }
+      acciones.appendChild(caja);
+    }
+
+    /* ------------------------------------------------------------------
+       Pantalla 3 — el menú de 3. Llega como el siguiente turno del hilo,
+       precedido por una burbuja. En escritorio SIGUE APILADO.
+       --------------------------------------------------------------- */
+
+    function mostrarMenu() {
+      limpiarAcciones();
+
+      const intro = document.createElement('div');
+      intro.className = 'burbuja burbuja--enfermera';
+      intro.textContent = 'Listo. Ahora elige por dónde seguimos.';
+      hilo.appendChild(intro);
+
+      const abierto = cuidadosCompletos();
+
+      const caja = document.createElement('div');
+      caja.className = 'botones';
+      caja.style.marginTop = 'var(--esp-3)';
+
+      // 1 · Cuidados — activo, verde.
+      const cuidados = document.createElement('a');
+      cuidados.href = `/cuidados/${condicion}`;
+      cuidados.className = 'boton boton--verde';
+      cuidados.innerHTML =
+        '¿Qué cuidados debo tener?<span class="boton__sub">5 bloques cortos · 3 min</span>';
+      caja.appendChild(cuidados);
+
+      // 2 · Apoyos — bloqueado hasta terminar cuidados. TOCABLE, no muerto.
+      if (abierto) {
+        const apoyos = document.createElement('a');
+        apoyos.href = `/apoyos/${condicion}`;
+        apoyos.className = 'boton boton--bloqueado boton--desbloqueado';
+        apoyos.innerHTML = 'Apoyos estatales<span class="boton__sub">Ya los tienes abiertos</span>';
+        caja.appendChild(apoyos);
+      } else {
+        const candado = document.createElement('button');
+        candado.type = 'button';
+        candado.className = 'boton boton--bloqueado';
+        candado.setAttribute('aria-disabled', 'false');
+        candado.innerHTML =
+          '🔒 Apoyos estatales<span class="boton__sub">Se abre cuando termines los cuidados</span>';
+        candado.addEventListener('click', () => {
+          // NO es un modal ni un toast: es OTRO MENSAJE DE LA ENFERMERA.
+          const respuesta = document.createElement('div');
+          respuesta.className = 'burbuja burbuja--enfermera';
+          respuesta.innerHTML =
+            'Todavía no, y es a propósito. Quiero que sepas qué te toca cuidar antes de ver los beneficios: así reconoces cuál te sirve de verdad. ' +
+            `Son ${TOTAL_BLOQUES} bloques cortos y después esto se abre solo. ` +
+            '<strong style="color: var(--verde)">Los apoyos están ahí y no se van a ir.</strong>';
+          hilo.appendChild(respuesta);
+          respuesta.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+        caja.appendChild(candado);
+      }
+
+      // 3 · Primer control — reservado al enganche con el acompañamiento continuo.
+      const control = document.createElement('a');
+      control.href = `/papeles/${condicion}`;
+      control.className = 'boton boton--contorno';
+      control.innerHTML = 'Tu primer control<span class="boton__sub">Cuándo volver y qué llevar</span>';
+      caja.appendChild(control);
+
+      acciones.appendChild(caja);
+
+      // Puerta permanente al hilo, disponible en toda pantalla posterior.
+      const duda = document.createElement('button');
+      duda.type = 'button';
+      duda.className = 'boton boton--contorno';
+      duda.style.marginTop = 'var(--esp-3)';
+      duda.textContent = '💬 Tengo otra duda';
+      duda.addEventListener('click', () => {
+        turno = 0;
+        mensajes.length = 0;
+        hilo.replaceChildren();
+        pedirTurno();
+      });
+      acciones.appendChild(duda);
+
+      if (cuidadosCompletos()) marcarCuidadosCompletos();
+    }
+
+    /* ------------------------------------------------------------------
+       El turno: un solo stream que trae {mensaje, respuestas[]}.
+       --------------------------------------------------------------- */
+
+    async function pedirTurno() {
+      turno += 1;
+      limpiarAcciones();
+      fraseDeEspera();
+      notaBotones();
+
+      const puntos = escribiendo();
+      let burbuja: HTMLElement | null = null;
+      let cursor: HTMLElement | null = null;
+      let texto = '';
+
+      const primerToken = () => {
+        if (burbuja) return;
+        puntos.remove();
+        burbuja = burbujaEnfermera();
+        cursor = document.createElement('span');
+        cursor.className = 'cursor';
+        burbuja.appendChild(cursor);
+        document.getElementById('frase-espera')?.remove();
+      };
+
+      try {
+        const respuesta = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ condicion, turno, mensajes }),
+        });
+
+        if (!respuesta.ok || !respuesta.body) {
+          puntos.remove();
+          avisoIA();
+          return;
+        }
+
+        const lector = respuesta.body.getReader();
+        const decodificador = new TextDecoder();
+        let pendiente = '';
+
+        for (;;) {
+          const { done, value } = await lector.read();
+          if (done) break;
+          pendiente += decodificador.decode(value, { stream: true });
+
+          // SSE: los eventos van separados por línea en blanco.
+          const partes = pendiente.split('\n\n');
+          pendiente = partes.pop() ?? '';
+
+          for (const parte of partes) {
+            const linea = parte.split('\n').find((l) => l.startsWith('data: '));
+            if (!linea) continue;
+
+            let evento: any;
+            try {
+              evento = JSON.parse(linea.slice(6));
+            } catch {
+              continue;
+            }
+
+            if (evento.tipo === 'simulado') {
+              avisoSimulado.classList.remove('oculto');
+            } else if (evento.tipo === 'token') {
+              primerToken();
+              texto += evento.texto;
+              cursor!.insertAdjacentText('beforebegin', evento.texto);
+            } else if (evento.tipo === 'respuestas') {
+              cursor?.remove();
+              if (burbuja) {
+                // Ya llegó el texto: se suelta la reserva de 3 líneas.
+                burbuja.classList.remove('burbuja--reserva');
+              }
+              mensajes.push({ rol: 'enfermera', texto });
+              mostrarRespuestas(evento.respuestas ?? ['Sigamos'], Boolean(evento.ultimo));
+            } else if (evento.tipo === 'error') {
+              puntos.remove();
+              cursor?.remove();
+              burbuja?.remove();
+              avisoIA();
+              return;
+            }
+          }
+        }
+
+        // El stream cerró sin habernos dado respuestas: escape para no dejar
+        // el flujo pegado. El flujo tiene que poder terminar sin curiosidad.
+        if (burbuja && acciones.querySelector('.respuestas') === null) {
+          cursor?.remove();
+          burbuja.classList.remove('burbuja--reserva');
+          mensajes.push({ rol: 'enfermera', texto });
+          mostrarRespuestas(['Sigamos'], turno >= 4);
+        }
+      } catch {
+        puntos.remove();
+        cursor?.remove();
+        burbuja?.remove();
+        avisoRed();
+      }
+    }
+
+    // La IA habla PRIMERO Y SOLA, sin que la persona haga nada.
+    pedirTurno();
+  }
+</script>

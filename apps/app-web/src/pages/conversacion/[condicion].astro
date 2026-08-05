@@ -1,0 +1,49 @@
+---
+/**
+ * Pantallas 2 y 3 · El hilo — brief emocional + menú de 3.
+ *
+ * URL: /conversacion/diabetes y /conversacion/hipertension.
+ *
+ * La página es PRERRENDERIZADA: solo el cascarón. El contenido de la
+ * conversación lo trae la isla desde /api/chat, que es la única ruta de
+ * servidor del sitio (una isla de cliente no puede llamar a Claude sin
+ * exponer la API key).
+ *
+ * NO HAY <input> NI <textarea>. El paciente avanza tocando botones.
+ */
+import Base from '../../layouts/Base.astro';
+import Conversacion from '../../components/Conversacion.astro';
+import { CONDICIONES, ETIQUETA_CONDICION, esCondicion } from '../../lib/condiciones';
+
+export function getStaticPaths() {
+  return CONDICIONES.map((condicion) => ({ params: { condicion } }));
+}
+
+const parametro = Astro.params.condicion;
+if (!esCondicion(parametro)) {
+  // Inalcanzable: getStaticPaths solo emite las dos condiciones válidas.
+  throw new Error(`Condición desconocida en /conversacion: ${String(parametro)}`);
+}
+const condicion = parametro;
+---
+
+<Base titulo={`Acompañamiento · ${ETIQUETA_CONDICION[condicion]}`}>
+  <div class="contenedor" style="padding-block: var(--esp-3)">
+    <Conversacion condicion={condicion} />
+
+    <noscript>
+      <div class="lectura" style="margin-top: var(--esp-3)">
+        <div class="aviso">
+          <p class="aviso__etiqueta">AVISO DE LA PÁGINA</p>
+          <p class="aviso__texto">
+            La conversación necesita JavaScript y en este navegador está apagado. Lo importante
+            sí está: tus cuidados los escribieron personas y tienen la fuente citada.
+          </p>
+          <div class="aviso__acciones">
+            <a class="boton boton--verde" href={`/cuidados/${condicion}`}>Ir a mis cuidados</a>
+          </div>
+        </div>
+      </div>
+    </noscript>
+  </div>
+</Base>

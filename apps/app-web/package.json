@@ -1,0 +1,22 @@
+{
+  "name": "app-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Acompañamiento al paciente recién diagnosticado — Claude Impact Lab · Longevidad 2026",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.115.0",
+    "@astrojs/node": "^9.5.5",
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}

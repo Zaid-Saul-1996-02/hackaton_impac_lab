@@ -1,0 +1,133 @@
+---
+/**
+ * BloqueCuidado.astro — UN bloque de la pantalla 4 (Cuidados).
+ *
+ * Un bloque = barra de 5 segmentos + etiqueta "Bloque N de 5 · Tema" +
+ * titular + cuerpo + fuente citada + botón de avance + contador.
+ *
+ * REGLA CENTRAL DE LA PANTALLA: se muestra UN BLOQUE A LA VEZ, también en
+ * escritorio. "Que quepa todo no autoriza a mostrarlo todo." Por eso este
+ * componente se oculta solo y únicamente se muestra el que apunta el ancla
+ * de la URL (:target). Esto funciona SIN JavaScript: los 5 bloques están en
+ * el HTML prerenderizado y el avance es un enlace a #bloque-N.
+ *
+ * El bloque no depende del endpoint de chat: esta pantalla es justamente el
+ * fallback cuando la IA falla.
+ *
+ * Toda afirmación clínica lleva su fuente citada, y como ninguna fuente del
+ * proyecto está contrastada todavía, se muestra siempre el marcador de dato
+ * pendiente de verificar.
+ */
+import BotonRespuesta from './BotonRespuesta.astro';
+import {
+  AVISO_NO_VERIFICADO,
+  TOTAL_BLOQUES,
+  etiquetaBloque,
+  type BloqueCuidado as Bloque,
+} from '../lib/condiciones';
+
+export interface Props {
+  /** El bloque a pintar (viene de obtenerCuidados()). */
+  bloque: Bloque;
+  /** Destino del botón de avance: #bloque-N+1, o la ruta del hilo si es el último. */
+  href: string;
+  /** true en el bloque 1: es el que se ve cuando la URL llega sin ancla. */
+  primero?: boolean;
+  /** true en el bloque 5: cambia el copy del botón y del contador. */
+  ultimo?: boolean;
+  clase?: string;
+}
+
+const { bloque, href, primero = false, ultimo = false, clase = '' } = Astro.props;
+
+const id = `bloque-${bloque.indice}`;
+const idTitulo = `${id}-titulo`;
+
+/* La barra enciende un segmento por bloque alcanzado, y el contador dice
+   cuántos quedan DESPUÉS de este. Encendidos + faltantes = 5, siempre. */
+const faltan = TOTAL_BLOQUES - bloque.indice;
+const segmentos = Array.from({ length: TOTAL_BLOQUES }, (_, i) => i < bloque.indice);
+
+const textoBoton = ultimo ? 'Listo, terminé los 5' : 'Entendido, sigamos';
+const contador = ultimo
+  ? 'Al tocar, se abren tus apoyos.'
+  : faltan === 1
+    ? 'Falta 1 para abrir los apoyos'
+    : `Faltan ${faltan} para abrir los apoyos`;
+
+const clases = ['bloque-cuidado', primero ? 'bloque-cuidado--primero' : '', clase]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<section class={clases} id={id} tabindex="-1" aria-labelledby={idTitulo}>
+  <div class="pila pila--24">
+    {/* Barra de progreso: la etiqueta de texto ya dice "Bloque N de 5",
+        así que para lectores de pantalla la barra es decorativa. */}
+    <div class="progreso" aria-hidden="true">
+      {
+        segmentos.map((hecho) => (
+          <span class={hecho ? 'progreso__seg progreso__seg--hecho' : 'progreso__seg'} />
+        ))
+      }
+    </div>
+
+    <div class="pila pila--8">
+      <p class="nota tabular">{etiquetaBloque(bloque)}</p>
+      <h2 class="titular bloque-cuidado__titulo" id={idTitulo}>{bloque.titulo}</h2>
+    </div>
+
+    <div class="pila">
+      {bloque.cuerpo.map((parrafo) => <p class="cuerpo">{parrafo}</p>)}
+    </div>
+
+    {/* Fuente citada + marcador de no verificada. Ninguna afirmación clínica
+        se muestra sin esto. */}
+    <p class="fuente-citada">
+      <span>Fuente: </span>
+      {
+        bloque.fuente.url ? (
+          <a href={bloque.fuente.url} target="_blank" rel="noopener noreferrer">
+            {bloque.fuente.texto} ↗<span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+          </a>
+        ) : (
+          <span>{bloque.fuente.texto}</span>
+        )
+      }
+      {!bloque.fuente.verificada && <span> · {AVISO_NO_VERIFICADO}</span>}
+    </p>
+
+    <div class="pila pila--8">
+      <BotonRespuesta href={href} variante="primario" valor={String(bloque.indice)}>
+        {textoBoton}
+      </BotonRespuesta>
+      <p class="nota centrado tabular">{contador}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* UN BLOQUE A LA VEZ: solo se ve el que apunta el ancla de la URL. */
+  .bloque-cuidado {
+    display: none;
+    padding-block: var(--esp-3);
+  }
+
+  .bloque-cuidado:target {
+    display: block;
+  }
+
+  /* Sin ancla en la URL se muestra el primero. Va en :global porque la
+     condición cuelga del <body>, que no pertenece a este componente. */
+  :global(body:not(:has(.bloque-cuidado:target))) .bloque-cuidado--primero {
+    display: block;
+  }
+
+  /* Único breakpoint del sitio. Al ensanchar SOLO crece el titular:
+     el bloque no se acompaña de nada más ni se muestran los otros. */
+  @media (min-width: 768px) {
+    .bloque-cuidado__titulo {
+      font-size: var(--txt-44);
+    }
+  }
+</style>

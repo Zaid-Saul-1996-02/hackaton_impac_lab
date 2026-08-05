@@ -1,0 +1,82 @@
+---
+/**
+ * Pantalla 1 · Landing — la decisión de 5 segundos.
+ *
+ * Dos botones, misma jerarquía, y nada más que compita por la atención de
+ * alguien que acaba de recibir un diagnóstico. Sin login, sin formulario,
+ * sin menú, sin banner. CERO <input> y CERO <textarea>: en esta página
+ * literalmente no hay nada que escribir.
+ *
+ * La elección se guarda en sessionStorage (solo la palabra "diabetes" o
+ * "hipertension": cero PII) y determina todo el contenido posterior.
+ *
+ * En escritorio los dos botones SIGUEN APILADOS, acotados a la columna de
+ * lectura de 640px. El ancho extra no se llena: se deja como papel vacío.
+ */
+import Base from '../layouts/Base.astro';
+import BotonRespuesta from '../components/BotonRespuesta.astro';
+import AtajoReentrada from '../components/AtajoReentrada.astro';
+import { CONDICIONES, ETIQUETA_CORTA } from '../lib/condiciones';
+---
+
+<Base
+  titulo="¿Qué te dijo el doctor recién?"
+  descripcion="Acompañamiento para quien acaba de recibir un diagnóstico de diabetes tipo 2 o hipertensión. Sin cuenta, sin datos personales."
+>
+  <div class="contenedor">
+    <div class="lectura pila pila--40 landing">
+      <header class="pila pila--8">
+        <p class="landing__saludo">Hola. Vamos a acompañarte.</p>
+        <h1 class="titular landing__titular">¿Qué te dijo el doctor recién?</h1>
+      </header>
+
+      <div class="botones">
+        {
+          CONDICIONES.map((condicion) => (
+            <BotonRespuesta
+              variante="landing"
+              href={`/conversacion/${condicion}`}
+              valor={condicion}
+              clase="landing__opcion"
+            >
+              {ETIQUETA_CORTA[condicion]}
+            </BotonRespuesta>
+          ))
+        }
+      </div>
+
+      <p class="nota">
+        No pedimos tu nombre ni tu RUT. Nunca. Y no hay nada que escribir en esta página.
+      </p>
+
+      <AtajoReentrada />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .landing { padding-block: var(--esp-5) var(--esp-4); }
+
+  /* Encabezado pequeño, 19px, tinta suave. */
+  .landing__saludo {
+    font-size: var(--txt-19);
+    color: var(--tinta-suave);
+  }
+
+  /* Titular de la landing: 30px peso 600. */
+  .landing__titular { font-size: var(--txt-30); }
+</style>
+
+<script>
+  // Guardar la condición elegida antes de navegar. Es lo único que se recuerda
+  // de esta pantalla, y es una de dos palabras: aquí no entra ni un dato personal.
+  import { guardarCondicion } from '../lib/memoria';
+  import { esCondicion } from '../lib/condiciones';
+
+  document.querySelectorAll<HTMLAnchorElement>('.landing__opcion').forEach((boton) => {
+    boton.addEventListener('click', () => {
+      const valor = boton.dataset.valor;
+      if (esCondicion(valor)) guardarCondicion(valor);
+    });
+  });
+</script>
