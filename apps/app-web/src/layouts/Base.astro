@@ -7,8 +7,13 @@
  *
  * El pie de memoria viene oculto y solo se muestra si este navegador recuerda
  * algo: quien llega limpio no lo ve.
+ *
+ * Trae además el BOTÓN FIJO DE DERIVACIÓN, presente en toda pantalla. Está acá
+ * y no en cada página a propósito: es un guardarraíl, y un guardarraíl que hay
+ * que acordarse de poner no es un guardarraíl. Ver src/lib/alarma.ts.
  */
 import '../styles/tokens.css';
+import { ETIQUETA_DERIVACION, RUTA_URGENCIA } from '../lib/alarma';
 
 export interface Props {
   /** Título de la pestaña. Se le agrega el sufijo del sitio. */
@@ -30,6 +35,9 @@ const {
   mostrarMemoria = true,
   clase = '',
 } = Astro.props;
+
+/** La propia pantalla de urgencia no se ofrece a sí misma. */
+const enUrgencia = Astro.url.pathname.replace(/\/$/, '') === RUTA_URGENCIA;
 ---
 
 <html lang="es-CL">
@@ -58,6 +66,24 @@ const {
     </main>
 
     {
+      /* Botón fijo de derivación. Va DESPUÉS del contenido y en tono apagado:
+         tiene que estar siempre disponible sin alarmar a nadie que solo está
+         leyendo sus cuidados. Es un enlace, no un botón con JS: funciona
+         aunque el script de la página falle. */
+      !enUrgencia && (
+        <div class="derivacion">
+          <div class="contenedor">
+            <div class="lectura">
+              <a class="derivacion__enlace" href={RUTA_URGENCIA}>
+                {ETIQUETA_DERIVACION}
+              </a>
+            </div>
+          </div>
+        </div>
+      )
+    }
+
+    {
       mostrarMemoria && (
         <footer class="pie oculto" id="pie-memoria" data-pie-memoria>
           <div class="contenedor">
@@ -73,6 +99,25 @@ const {
         </footer>
       )
     }
+
+    <style>
+      /* Discreto pero siempre alcanzable. Si esto gritara, la gente que solo
+         está leyendo sus cuidados se asustaría; si no estuviera, quien se
+         siente mal no tendría a dónde ir. */
+      .derivacion {
+        margin-top: var(--esp-4);
+      }
+
+      .derivacion__enlace {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--tap-min);
+        font-family: var(--fuente-sans);
+        font-size: var(--txt-15);
+        color: var(--aviso);
+        text-decoration: underline;
+      }
+    </style>
 
     <script>
       // Pie de memoria: solo aparece si hay algo recordado, y muestra el dato

@@ -1,0 +1,123 @@
+---
+/**
+ * /urgencia — la pantalla TERMINAL. Acá la conversación se corta.
+ *
+ * POR QUÉ EXISTE. El sistema tiene que tener una respuesta para cuando alguien
+ * dice que se siente mal ahora. No tenerla es el riesgo clínico y legal que
+ * `AGENTS.md` marca como guardarraíl, y "todo es por botones" no lo cubre:
+ * un botón que dice "me siento mal" es un síntoma reportado igual.
+ *
+ * QUIÉN HABLA ACÁ. El SISTEMA, no la enfermera. Por eso se renderiza con
+ * `AvisoPagina.astro` —borde rojo, etiqueta propia, role="alert"— y no con una
+ * burbuja beige. La IA no participa de esta pantalla: no hay llamada a la API,
+ * no hay streaming, no hay nada generado. Es HTML estático.
+ *
+ * 🚫 REGLA DURA: esta pantalla NO nombra la condición y NO nombra ningún
+ * síntoma. Nombrar un síntoma es acercarse a evaluarlo, y esto no evalúa.
+ * Tampoco pregunta qué le pasa: no queremos que nadie escriba un dato de salud.
+ *
+ * Se llega por dos caminos, ambos en `src/lib/alarma.ts`:
+ *   1. el botón fijo del pie, presente en todas las pantallas
+ *   2. una opción del hilo que tocó el léxico de alarma
+ *
+ * Prerenderizada: tiene que abrir aunque el endpoint esté caído.
+ */
+import Base from '../layouts/Base.astro';
+import AvisoPagina from '../components/AvisoPagina.astro';
+import { TELEFONOS } from '../lib/alarma';
+
+const { samu, saludResponde } = TELEFONOS;
+
+/** tel: sin espacios ni puntos, o el marcador del teléfono no lo toma. */
+const marcar = (numero: string) => `tel:${numero.replace(/\s+/g, '')}`;
+---
+
+<Base
+  titulo="Si te sientes mal ahora"
+  descripcion="Qué hacer si te sientes mal en este momento. Esta página no atiende urgencias."
+  mostrarMemoria={false}
+>
+  <div class="contenedor">
+    <div class="lectura pila pila--24">
+      <AvisoPagina texto="Esto no lo puedo evaluar yo.">
+        <p slot="nota" class="aviso__nota">
+          Si te sientes mal ahora, no esperes tu próximo control.
+        </p>
+
+        <a slot="acciones" class="boton boton--primario" href={marcar(samu.numero)}>
+          <span class="boton__texto">Llamar al {samu.numero}</span>
+          <span class="boton__sub">{samu.nombre} · urgencias, las 24 horas</span>
+        </a>
+
+        <a slot="acciones" class="boton boton--contorno" href={marcar(saludResponde.numero)}>
+          <span class="boton__texto">Llamar a {saludResponde.nombre}</span>
+          <span class="boton__sub">{saludResponde.numero} · si no es una emergencia</span>
+        </a>
+      </AvisoPagina>
+
+      <p class="nota">
+        Si no puedes llamar, anda al servicio de urgencia más cercano. En un
+        CESFAM el SAPU atiende urgencias; si está cerrado, el SAR o la urgencia
+        del hospital.
+      </p>
+
+      <!-- El límite, dicho en pantalla y no solo en el pitch. -->
+      <p class="limite">
+        Esta página no atiende urgencias, no evalúa síntomas y no reemplaza a tu
+        equipo de salud.
+      </p>
+
+      <p class="fuente-citada">
+        Fuentes: {samu.fuente} · {saludResponde.fuente}
+      </p>
+
+      <!-- Apagado y al final, nunca arriba: quien llegó acá no vino a navegar. -->
+      <p class="volver">
+        <a href="/" data-volver>Volver a mis cuidados</a>
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .lectura {
+    padding-top: var(--esp-4);
+  }
+
+  .aviso__nota {
+    font-size: var(--txt-18);
+    line-height: var(--lh-cuerpo);
+    color: var(--tinta);
+    margin-top: var(--esp-1);
+  }
+
+  /* El límite se lee, no se esconde: es lo que nos separa de prometer triage. */
+  .limite {
+    font-family: var(--fuente-sans);
+    font-size: var(--txt-15);
+    line-height: 1.5;
+    color: var(--tinta-suave);
+    border-top: 1px solid var(--separador);
+    padding-top: var(--esp-2);
+  }
+
+  .volver {
+    font-family: var(--fuente-sans);
+    font-size: var(--txt-15);
+  }
+
+  .volver a {
+    color: var(--tinta-suave);
+    text-decoration: underline;
+  }
+</style>
+
+<script>
+  // Si este navegador ya sabe la condición, el enlace de vuelta lleva a sus
+  // cuidados en vez de a la portada. Nada nuevo se guarda desde esta pantalla.
+  import { leerCondicion } from '../lib/memoria';
+
+  const volver = document.querySelector<HTMLAnchorElement>('[data-volver]');
+  const condicion = leerCondicion();
+  if (volver && condicion) volver.href = `/cuidados/${condicion}`;
+</script>

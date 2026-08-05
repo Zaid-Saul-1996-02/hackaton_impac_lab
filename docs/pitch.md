@@ -18,7 +18,7 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 >
 > El sistema no colapsa por gente que enferma. **Colapsa por gente que se pudo haber mantenido sana.**
 >
-> En Chile, 1 de cada 4 adultos tiene hipertensión y 1 de cada 8 tiene diabetes tipo 2. Un tercio del país entrando a una condición que **se controla** — si hay continuidad.
+> En Chile, 1 de cada 4 adultos tiene hipertensión y 1 de cada 8 tiene diabetes. Un tercio del país entrando a una condición que **se controla** — si hay continuidad.
 
 **Rosa es un caso compuesto, no una persona real.** Decirlo si el jurado pregunta; no hace falta decirlo en el pitch.
 
@@ -40,7 +40,13 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 > Elige su condición: diabetes o hipertensión. Dos botones. Nada más. No le pedimos ni el nombre.
 
 **Paso 2 — Entiende qué le pasa.**
-> Claude le explica, a demanda y en su idioma, qué es su enfermedad y qué cambia en su vida: qué puede hacer, qué no, y qué cuidados necesita. No es un chat donde tenga que saber preguntar — son botones. Porque alguien que acaba de recibir un diagnóstico no sabe qué preguntar.
+> Lo recibe una enfermera que le nombra lo que está sintiendo: el susto, la sensación de que su vida cambió. **Eso lo genera Claude en vivo.**
+>
+> Los cuidados —qué puede hacer, qué no— **no los genera Claude: los escribieron personas, y cada bloque muestra su fuente.** Contenido clínico sin fuente no va delante de un paciente.
+>
+> Y son botones, no un chat: alguien recién diagnosticado no sabe qué preguntar.
+
+**Nota de entrega:** esta división es una fortaleza, no una limitación — decirla en voz alta. **Claude hace lo que ninguna persona puede hacer a las nueve de la mañana con treinta pacientes esperando: acompañar ese minuto. Lo clínico lo siguen escribiendo personas.** Si se dice al revés, el primer juez que apunte a un bloque de cuidados y pregunte "¿esto lo generó Claude?" deja el pitch sin piso.
 
 **Paso 3 — Se organiza.**
 > Le decimos qué apoyos le corresponden por tener esta condición, y **qué papeles le van a pedir en cada uno**: la cédula por ambos lados, la receta vigente, el comprobante de inscripción. Una sola lista, sin repetirse, para que junte todo una vez.
@@ -60,7 +66,7 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 > Un producto de salud que no se mide es una buena intención. Medimos en tres niveles.
 
 **Nivel 1 — ¿Lo usan?**
-> Cuántos escanean el QR, cuántos llegan al final y cuántos inscriben un canal de recordatorio. Si esto falla, nada más importa.
+> Cuántos escanean el QR, cuántos llegan al final y cuántos alcanzan a juntar los papeles que les van a pedir. Si esto falla, nada más importa.
 
 **Nivel 2 — ¿Van al control?** ← *la que prueba la tesis*
 > **Asistencia al primer control post-diagnóstico.** Esa es nuestra métrica norte.
@@ -80,7 +86,7 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 >
 > Lo que sí podemos hacer es que la gente que ya está diagnosticada **no llegue a necesitarlos**.
 >
-> Empezamos por dos enfermedades porque comparten programa, guía clínica y desenlace. Lo que funcione acá, escala.
+> Empezamos por dos. Pero no son dos cualquiera: son **2 de las 9 condiciones que el Programa de Salud Cardiovascular registra en un mismo formulario**. Mismo programa, misma ficha, mismos controles, la misma definición de abandono. Lo que funcione acá no escala a un mercado nuevo — escala al resto del programa sin cambiar una línea de código.
 >
 > El paciente fue atendido. Nosotros respondemos qué pasa ahora.
 
@@ -94,10 +100,12 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 |---|---|---|
 | Tasa de escaneo | Escaneos / diagnósticos entregados | Si el QR no se escanea, no hay producto |
 | Completitud del flujo | Llega al paso 3 / total de ingresos | Mide si los pasos 1–2 retienen |
-| Papeles marcados | Marca al menos un papel / llega al paso 3 | Proxy de intención de ir: junta lo que le van a pedir |
-| **Inscripción a recordatorios** | Elige al menos un canal / total | **Predictor directo del nivel 2.** Sin canal no hay acompañamiento |
+| **Papeles marcados** ⭐ | Marca al menos un papel / llega al paso 3 | **El mejor predictor que tenemos hoy del nivel 2.** Juntar los papeles es el acto previo a ir |
+| Apoyos abiertos | Abre al menos un apoyo / desbloquea la sección | Mide si el incentivo de FOFAR/PACAM engancha |
 
-> El "mix de canal" (SMS / WhatsApp / Telegram) sale de la tabla: hoy el producto es web y **C1 ya decidió** que así se demuestra. Vuelve cuando exista un canal saliente operativo. "Carga de documento" vuelve solo si **A3** sale "go".
+> **"Inscripción a recordatorios" sale de la tabla, y con ella el "mix de canal".** Hoy el producto es web y **no tiene canal de salida**: no se puede medir una inscripción a algo que no existe. Vuelven juntos cuando exista canal saliente operativo. "Carga de documento" vuelve solo si **A3** sale "go".
+>
+> ⚠️ **Coherencia:** esto tiene que calzar con la respuesta *"¿cómo saben que fue al control?"* más abajo. Si en el escenario se dice "recordatorios", esa respuesta se cae — y es de las buenas.
 
 ### Nivel 2 — Continuidad *(prueba de la tesis)*
 
@@ -134,7 +142,7 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 
 > No pedimos nombre, ni RUT, ni edad, ni teléfono. **No hay un solo campo de texto en todo el sitio**: el paciente avanza tocando botones, y esa es la razón — sin teclado no hay por dónde entre un dato personal.
 >
-> No hay cuenta y no hay base de datos de pacientes. Lo único que se recuerda es la condición que eligió y en qué bloque va, vive en la memoria de su navegador, y hay un botón en el pie de cada pantalla que lo borra.
+> No hay cuenta y no hay base de datos de pacientes. Se recuerdan exactamente tres cosas —**la condición que eligió, en qué bloque de cuidados va y qué papeles marcó**—, viven en la memoria de su navegador, no salen de ahí, y en cuanto hay algo recordado aparece un botón al pie que lo borra.
 >
 > La conversación no se persiste y no se escribe en los logs — ni siquiera cuando falla: ahí se registra el tipo de error, nunca el contenido.
 
@@ -144,11 +152,21 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 
 > **Genera la conversación del paso 2 en vivo**, adaptada a la condición: el brief emocional de los primeros minutos después del diagnóstico. Se ve escribiendo en streaming, token a token — no es texto prehorneado y por eso se nota.
 >
+> Y le pusimos un límite a propósito: **Claude acompaña, no educa clínicamente.** Los cuidados los escribieron personas y cada bloque muestra su fuente. Se lo prohibimos en el system prompt, no es una convención de equipo.
+>
 > Y lo que se ve al lado también importa: **lo que Claude escribe pasa por un filtro nuestro antes de llegar a pantalla.** Claude es el motor, no la última palabra.
+
+**El system prompt lo dice literal:** *"Esto no es una consulta clínica ni educación sanitaria: eso viene después, escrito por personas y con fuente citada."* Está en `api/chat.ts`, es el entregable obligatorio del Lab y se puede mostrar.
 
 ### "El paso 2 es solo botones. ¿No es contenido estático?"
 
-> Los botones son la interfaz, no el motor. El paciente recién diagnosticado no sabe qué preguntar — darle un cursor parpadeando es ponerle una barrera. Los botones son la pregunta; **la respuesta la genera Claude**, en función de su condición.
+> Hay que separar dos cosas, y las separamos a propósito.
+>
+> **La conversación la genera Claude en vivo**, y se ve: llega en streaming, token a token, distinta cada vez. Los botones son la interfaz, no el motor — darle un cursor parpadeando a alguien que acaba de recibir un diagnóstico es ponerle una barrera. Los botones son la pregunta; la respuesta la genera Claude.
+>
+> **Los bloques de cuidados sí son estáticos, y es deliberado.** Los escribieron personas y cada uno muestra su fuente. Generar contenido clínico con un modelo y ponerlo delante de un paciente es justo lo que no vamos a hacer.
+
+**⚠️ No decir "todo lo genera Claude".** Es falso y es verificable en 30 segundos abriendo `condiciones.ts`. La respuesta honesta es más fuerte: la división del trabajo es una decisión de diseño, no una carencia.
 
 ### "¿No existe ya esto? FOFAR manda recordatorios."
 
@@ -162,7 +180,29 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 
 ### "¿Por qué solo dos enfermedades?"
 
-> Porque comparten el mismo programa de seguimiento, tienen guía clínica nacional explícita, alta prevalencia y comorbilidad entre sí. Validamos el modelo con reglas verificables antes de escalar.
+> Porque son las dos de mayor prevalencia de un grupo de **nueve** que ya se atienden juntas: **las que el PSCV registra en un mismo formulario.** Hipertensión, diabetes tipo 2, insuficiencia cardiaca, dislipidemia, antecedente de infarto, de ACV, tabaquismo desde los 55, otras cardiovasculares y enfermedad renal crónica.
+>
+> No es un recorte nuestro: es el programa. **El Manual REM 2026 Serie P del DEIS las registra a las nueve en el formulario REM-P4**, mismo equipo, misma ficha, mismos controles, y la misma definición de abandono: once meses y veintinueve días sin asistir.
+>
+> Por eso empezar por dos no es empezar chico — es empezar por la puerta de entrada del resto.
+
+**Fuente:** MINSAL/DEIS, Manual REM 2026 Serie P v1.1, REM-P4 Sección A, pp. 77-78. → `repositoriodeis.minsal.cl`
+
+**Y esto está en el código, no en la promesa:** `src/lib/condiciones.ts` declara las nueve en `CATALOGO_PSCV`. Siete están marcadas `activa: false` y **no son navegables a propósito**: no tienen contenido clínico con fuente verificada, y mostrar una pantalla genérica sería peor que no tenerla. Se puede abrir el archivo si lo piden.
+
+> Si preguntan cuándo entran las otras siete: *"no es trabajo de arquitectura, es trabajo de fuente. Cada bloque de cuidados necesita su guía citada, y ese es el cuello de botella honesto."*
+
+✅ **Verificado el 5 de agosto de 2026 contra el manual.** Son **nueve, no ocho** — faltaba insuficiencia cardiaca. Y "Enfermedad Renal Crónica" va **sin "etapas 1 a 5"**: el manual no lo especifica en esa sección. Detalle en [cifras-pscv.md](cifras-pscv.md).
+
+### "¿Esto no es un recordatorio de citas más?"
+
+> **No, y a propósito.** DIPRES ya evaluó la mensajería de recordatorio del PSCV y concluyó, textual, que **"el recordatorio de citas tiene un efecto marginal respecto de la inasistencia a los controles"**.
+>
+> Nosotros no actuamos sobre la agenda: actuamos sobre **la comprensión, en el momento del diagnóstico**. Le explicamos al paciente qué tiene, qué cuidados le corresponden con fuente citada, y qué papeles le van a pedir.
+>
+> Y hay un dato que lo ordena todo: el Ordinario C51 N° 4156 de 2021 define los cuatro medios de rescate del inasistente —teléfono, visita domiciliaria, carta certificada y correo—. **Los cuatro son posteriores a que la persona ya se perdió.** Nosotros llegamos antes.
+
+> 🔴 **Riesgo activo, y por eso esta respuesta existe.** Si Hilo se presenta como recordatorio de citas, hay una evaluación oficial del Estado que lo contradice y un juez puede abrir el PDF en vivo. **Nunca decir "recordatorio" en el escenario.**
 
 ### "¿Cómo coordinan agenda con instituciones?"
 
@@ -216,7 +256,9 @@ Problema, solución y KPIs de validación. Guion cronometrado + material de resp
 >
 > **La medición correcta no es del lado del paciente, es del lado del centro de salud:** la asistencia al control ya queda registrada en el sistema público. Se compara la cohorte de forma agregada y anonimizada, sin tocar al paciente y sin pedirle nada. Eso además encaja con quien adoptaría esto.
 
-**⚠️ Ojo con la contradicción interna:** si en algún momento se dice "recordatorios" o "encuesta post-atención", esta respuesta se cae — ambas requieren un canal de salida que hoy no existe. Ver D1 en [preguntas-abiertas.md](preguntas-abiertas.md).
+**⚠️ Ojo con la contradicción interna:** si en algún momento se dice "recordatorios" o "encuesta post-atención", esta respuesta se cae — ambas requieren un canal de salida que hoy no existe. Ver D1 en [preguntas-abiertas.md](preguntas-abiertas.md). Los KPIs de nivel 1 ya se corrigieron para no contradecirla.
+
+**⚠️ Si ven el botón de WhatsApp en pantalla.** El detalle de cada apoyo tiene un "Mandar por WhatsApp". **Es compartir, no es un canal de recordatorio:** abre `wa.me` con la URL pública de ese apoyo, para que se lo mande a la hija o lo guarde. No manda nada nuestro, no lleva ningún dato de la persona y no lo iniciamos nosotros. Conviene decirlo antes de que lo pregunten, porque aparece justo donde uno acaba de decir "no tenemos canal de salida".
 
 ---
 
@@ -249,6 +291,17 @@ Hoy es "Proyecto Continuidad", que es una descripción, no un nombre. Cinco cand
 | Cédula por ambos lados · receta máx. 6 meses | Demo, bloque de documentos | ChileAtiende / Farmacia Popular / convenio FONASA | ✅ Confirmada |
 | FOFAR exige control en CESFAM y PSCV | Respuesta a "¿no existe ya esto?" | minsal.cl/fofar | ✅ Confirmada |
 | Cuatro cajas de compensación en Chile | Sostenibilidad | Cajas de Chile | ✅ Confirmada |
+| **Cobertura efectiva de HTA en APS: 38,2% (2023)**, meta 80% al 2030 | Problema / Nivel 3 | Boletín Monitoreo ECV y Cerebrovasculares 2021–2023, MINSAL, marzo 2025, datos DEIS | ✅ Confirmada — **la más potente de todas** |
+| Prevención secundaria: estatinas 57,9%, antiagregante 48,2% (2023) | Remate | Mismo boletín MINSAL | ✅ Confirmada — el propio MINSAL dice que no presentan avances |
+| **9 condiciones** en el mismo formulario REM-P4 | Cierre / expansión | MINSAL/DEIS, Manual REM 2026 Serie P v1.1, pp. 77-78 | ✅ Confirmada — **son nueve, no ocho** |
+| Abandono a los 11 meses y 29 días de inasistencia | Remate | Mismo manual REM | ✅ Confirmada — idéntica para las 9 |
+| 2.301.144 personas bajo control en PSCV (2017) | Mercado | DIPRES, Informe Final Evaluación FOFAR 2018, Cuadro 7 | ✅ Confirmada — **decir siempre "2017" y "tres de las nueve"** |
+| 1,65 diagnósticos por persona (3.799.639 / 2.301.144) | Trampa de la suma | DIPRES, mismo informe, Cuadros 5 y 7 | ✅ Confirmada |
+| 50,2% de cobertura de la población objetivo (2017) | Problema | DIPRES, mismo informe, Cuadro 10 | ✅ Confirmada |
+| 25,5% de riesgo cardiovascular alto · 51,2% en <8 años de estudio | Justifica el diseño sin login | ENS 2016–2017, 2ª entrega, MINSAL Epidemiología | ✅ Confirmada |
+| ~~"65% tiene más de un diagnóstico"~~ | ~~Comorbilidad~~ | — | 🔴 **RETIRADA.** Matemáticamente inválida: el que tiene las tres aporta 2 al numerador. **Usar el ratio 1,65** |
+| ~~"41,8%" del boletín MINSAL~~ | — | — | 🔴 **PROHIBIDA.** Es la brecha contra la meta de 80%, no la fracción de no controlados |
+| ~~Recordatorio de citas reduce inasistencia~~ | — | DIPRES Cuadro 20 | 🔴 **PROHIBIDA.** DIPRES concluye "efecto marginal" en el mismo párrafo. Ver la respuesta preparada |
 | ~~Control mínimo cada 3 meses~~ | ~~Nivel 2~~ | — | 🔴 **RETIRADA.** Falsa como regla general: los 3 meses son el caso de riesgo CV alto (OT PSCV 2017) |
 | ~~20% sobre 60 años al 2035~~ | ~~Cierre~~ | — | 🔴 **RETIRADA.** No se pudo confirmar en fuente primaria del INE. El cierre ya no la necesita |
 
@@ -273,3 +326,6 @@ Hoy es "Proyecto Continuidad", que es una descripción, no un nombre. Cinco cand
 - [ ] Tener a mano la consola de Anthropic.
 - [ ] Decidir quién habla. Una sola voz en 3 minutos.
 - [ ] Que Patricio Pacheco tome las preguntas clínicas (síntoma de alarma, frecuencia de controles).
+- [x] ~~Confirmar el listado de las condiciones del PSCV~~ — hecho: son **nueve**, verificadas contra el Manual REM 2026 Serie P. Corregido en el pitch y en `condiciones.ts`. Ver [cifras-pscv.md](cifras-pscv.md).
+- [ ] **Nunca decir "recordatorio de citas"** — DIPRES ya lo evaluó y concluyó "efecto marginal". Hay respuesta preparada.
+- [ ] Si se cita el mercado, decir siempre **"2017"** y **"tres de las nueve poblaciones"**. Encadenarlo con las nueve en una sola frase es la forma más rápida de perder el pitch.

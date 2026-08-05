@@ -9,9 +9,13 @@
  * el {mensaje} en trozos y al final las {respuestas}.
  *
  *   data: {"tipo":"token","texto":"..."}          ← trozo del mensaje
- *   data: {"tipo":"respuestas","respuestas":[...],"ultimo":false}
+ *   data: {"tipo":"respuestas","respuestas":[{"texto":"…","derivacion":false}],"ultimo":false}
  *   data: {"tipo":"fin"}
  *   data: {"tipo":"error","codigo":"IA_FALLA"}    ← la isla lo traduce al aviso
+ *
+ * `derivacion: true` marca la opción que tocó el filtro de alarma: la isla la
+ * muestra igual, pero al tocarla NO pide otro turno — lleva a /urgencia.
+ * Ver src/lib/alarma.ts.
  *
  * CERO PII: aquí no entra ni sale ningún dato identificable. No se persiste
  * ninguna transcripción y NO se escribe contenido en los logs — ni con
@@ -22,6 +26,7 @@ import type { APIRoute } from 'astro';
 import Anthropic from '@anthropic-ai/sdk';
 import { ETIQUETA_CONDICION, esCondicion, type Condicion } from '../../lib/condiciones';
 import { trocear, turnoSimulado } from '../../lib/guionSimulado';
+import { tocaAlarma } from '../../lib/alarma';
 
 /** Sin esta línea la ruta se prerenderiza y deja de ser servidor. */
 export const prerender = false;
@@ -52,7 +57,10 @@ PROHIBIDO SIN EXCEPCIÓN
 - No pides ni aceptas datos personales: nombre, RUT, edad, teléfono, correo, dirección ni resultados. Si la persona los ofreciera, no los repites ni los usas.
 - No prometes resultados clínicos ni curación.
 - No inventas fuentes, programas, beneficios ni instituciones.
-- Solo mencionas urgencia si la persona describe una emergencia, y en una frase: que llame al 131 o vaya al servicio de urgencia.
+- No evalúas síntomas, ni siquiera para tranquilizar. No dices si algo es grave, leve, normal o esperable.
+
+SI APARECE UN SÍNTOMA O UN MALESTAR ACTUAL
+Tú no gestionas eso y no eres quien responde. La página tiene una pantalla propia para ese caso, con el número de urgencia, y un botón fijo que lleva a ella. Tu trabajo es no meterte: no preguntas por síntomas, no pides detalles, no evalúas y no minimizas. En una frase le dices que eso no lo puedes ver tú y que use el botón "Me siento mal ahora" que tiene abajo en la pantalla. Después sigues con el brief o cierras.
 
 FORMATO DE SALIDA — obligatorio y exacto
 Primero el mensaje de la enfermera, en texto plano.
@@ -63,6 +71,7 @@ Reglas de las opciones:
 - Son botones que la persona toca. No hay teclado: nunca ofrezcas escribir.
 - Máximo 28 caracteres cada una, contando espacios.
 - Escritas en primera persona, como las diría el paciente.
+- Ninguna opción describe un síntoma ni un malestar actual. Las opciones hablan de cómo se siente con la noticia, no de cómo está su cuerpo hoy.
 - SIEMPRE al menos una opción que AVANZA la conversación, para que alguien sin ganas de conversar llegue igual al final.
 - Nunca escribas el separador dentro del mensaje.
 
@@ -200,17 +209,43 @@ function limpiarOpcion(linea: string): string {
 }
 
 /**
+ * Una opción tal como sale hacia la isla.
+ *
+ * `derivacion` es la marca del filtro de alarma: la isla NO la usa para seguir
+ * la conversación, la usa para mandar a la pantalla terminal.
+ */
+export interface Opcion {
+  texto: string;
+  derivacion: boolean;
+}
+
+/**
  * Máximo 3 opciones. Si vienen 0, se devuelve el "Sigamos" de escape:
  * el flujo tiene que poder terminar sin curiosidad.
+ *
+ * ⚠️ ÚLTIMA PUERTA ANTES DE PANTALLA. Estas opciones las escribió Claude, no
+ * nosotros. Cada una pasa por `tocaAlarma()` —código nuestro, determinista—
+ * antes de existir como botón. La que toca el léxico no se elimina (la persona
+ * puede necesitarla de verdad): se marca como derivación y deja de ser
+ * conversación. Ver src/lib/alarma.ts.
  */
-function extraerOpciones(bloque: string): string[] {
+function extraerOpciones(bloque: string): Opcion[] {
   const opciones = bloque
     .split('\n')
     .map(limpiarOpcion)
     .filter((texto) => texto.length > 0)
-    .slice(0, 3);
+    .slice(0, 3)
+    .map((texto) => ({ texto, derivacion: tocaAlarma(texto) }));
 
-  return opciones.length > 0 ? opciones : ['Sigamos'];
+  if (opciones.length === 0) return [{ texto: 'Sigamos', derivacion: false }];
+
+  // Si TODAS quedaron marcadas, el hilo se quedaría sin salida conversacional.
+  // Se agrega el escape para que el flujo pueda terminar igual.
+  if (opciones.every((opcion) => opcion.derivacion)) {
+    opciones.push({ texto: 'Sigamos', derivacion: false });
+  }
+
+  return opciones;
 }
 
 /* =========================================================================
@@ -264,7 +299,10 @@ function responderSimulado(datos: CuerpoChat): Response {
           sse({
             tipo: 'respuestas',
             // Mismo contrato que el real: máximo 3, y si vinieran 0, el escape.
-            respuestas: turno.respuestas.slice(0, 3).length ? turno.respuestas.slice(0, 3) : ['Sigamos'],
+            // El guion es nuestro y no trae alarmas, pero pasa por el MISMO
+            // filtro: si algún día alguien edita el guion, no se salta el
+            // guardarraíl por venir de un archivo en vez de la API.
+            respuestas: extraerOpciones(turno.respuestas.slice(0, 3).join('\n')),
             ultimo: datos.turno >= TOTAL_TURNOS,
           }),
         );

@@ -13,6 +13,12 @@ Estamos participando en el **Claude Impact Lab · Longevidad 2026** (Santiago, 5
 
 **Alcance del MVP:** diabetes mellitus tipo 2 e hipertensión arterial. Ambas están cubiertas por GES y gestionadas bajo el Programa de Salud Cardiovascular (PSCV) del MINSAL.
 
+**Alcance objetivo:** las **9** condiciones que el PSCV registra en el formulario REM-P4 (las 2 anteriores más insuficiencia cardiaca, dislipidemia, antecedente de IAM, de ACV, tabaquismo ≥ 55 años, otras ECV y enfermedad renal crónica). Están declaradas en `apps/app-web/src/lib/condiciones.ts` → `CATALOGO_PSCV`.
+
+> ✅ Verificado el 5 de agosto de 2026 contra el **Manual REM 2026 Serie P del DEIS**, REM-P4 Sección A, pp. 77-78. **Son nueve, no ocho** — faltaba insuficiencia cardiaca. Y ERC va **sin "etapas 1 a 5"**: el manual no lo especifica ahí. Cifras y fuentes en [docs/cifras-pscv.md](docs/cifras-pscv.md).
+
+> Una condición pasa a `activa: true` **solo** cuando sus 5 bloques de cuidados están escritos y con fuente citada. No se activa antes: el tipo `Condicion` está diseñado para que el compilador lo impida. Mostrar contenido genérico para una patología es exactamente lo que prohíbe la regla dura 4.
+
 El detalle completo está en [README.md](README.md). La arquitectura de agentes está en [AGENTS.md](AGENTS.md).
 
 ---

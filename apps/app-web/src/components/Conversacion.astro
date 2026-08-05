@@ -193,17 +193,43 @@ const { condicion } = Astro.props;
        persona no elija antes de leer.
        --------------------------------------------------------------- */
 
-    function mostrarRespuestas(respuestas: string[], ultimo: boolean) {
+    /**
+     * El endpoint manda {texto, derivacion}. Se acepta también el string suelto
+     * para que un escape antiguo del cliente no rompa la pantalla.
+     */
+    function normalizarRespuesta(cruda: unknown): { texto: string; derivacion: boolean } | null {
+      if (typeof cruda === 'string') return { texto: cruda, derivacion: false };
+      if (typeof cruda === 'object' && cruda !== null) {
+        const item = cruda as { texto?: unknown; derivacion?: unknown };
+        if (typeof item.texto === 'string' && item.texto.length > 0) {
+          return { texto: item.texto, derivacion: item.derivacion === true };
+        }
+      }
+      return null;
+    }
+
+    function mostrarRespuestas(crudas: unknown[], ultimo: boolean) {
       limpiarAcciones();
       const caja = document.createElement('div');
       caja.className = 'respuestas';
 
-      for (const texto of respuestas) {
+      const respuestas = crudas
+        .map(normalizarRespuesta)
+        .filter((r): r is { texto: string; derivacion: boolean } => r !== null);
+
+      for (const { texto, derivacion } of respuestas) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'boton boton--respuesta';
         btn.textContent = texto;
         btn.addEventListener('click', () => {
+          // Marcada por el filtro de alarma: NO es conversación. No se agrega
+          // al hilo, no se manda al endpoint y no la contesta la enfermera.
+          // Sale de acá y no vuelve: la pantalla de urgencia es terminal.
+          if (derivacion) {
+            window.location.href = '/urgencia';
+            return;
+          }
           burbujaPaciente(texto);
           mensajes.push({ rol: 'paciente', texto });
           if (ultimo) mostrarMenu();

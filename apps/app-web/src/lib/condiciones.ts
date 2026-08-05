@@ -1,5 +1,18 @@
 /**
- * condiciones.ts — las dos condiciones del MVP y sus 5 bloques de cuidados.
+ * condiciones.ts — el catálogo PSCV, las condiciones que servimos hoy y sus
+ * 5 bloques de cuidados.
+ *
+ * Dos niveles a propósito:
+ *   CATALOGO_PSCV  las 9 condiciones del programa. El universo.
+ *
+ * Las 9 salen del Manual REM 2026 Serie P del DEIS, formulario REM-P4
+ * "Población en Control PSCV", Sección A, pp. 77-78. Son nueve, no ocho:
+ * insuficiencia cardiaca estaba faltando. Y "Enfermedad Renal Crónica" va sin
+ * "etapas 1 a 5": el manual no lo especifica en esa sección.
+ * https://repositoriodeis.minsal.cl/ContenidoSitioWeb2020/REM/2026/SERIE/MANUALREMP2026Version1.1.pdf
+ *   Condicion      las que tienen contenido con fuente. Lo que se navega.
+ * La distancia entre ambos no es deuda técnica: es contenido clínico que
+ * todavía no tiene fuente verificada, y no se inventa.
  *
  * REGLAS DURAS QUE ATRAVIESAN ESTE ARCHIVO:
  * - El sistema NO diagnostica. Todo parte de un diagnóstico ya emitido por un
@@ -18,9 +31,73 @@
  */
 
 /* -------------------------------------------------------------------------
+   Catálogo PSCV — el universo completo, no solo lo que servimos hoy
+   ---------------------------------------------------------------------- */
+
+/**
+ * Las condiciones que definen la POBLACIÓN BAJO CONTROL del Programa de Salud
+ * Cardiovascular. No es una lista nuestra: es la del programa.
+ *
+ * Está acá y no solo en la documentación porque define el alcance del
+ * producto: empezamos por dos, y el modelo contempla las ocho desde el
+ * principio. Lo que hoy falta no es arquitectura, es contenido clínico con
+ * fuente — que es exactamente lo que la regla dura 4 no deja improvisar.
+ *
+ * 🟡 PENDIENTE DE VERIFICAR: el listado y su redacción exacta hay que
+ * contrastarlos contra el Manual REM Serie P 2026 (repositoriodeis.minsal.cl)
+ * o la Orientación Técnica PSCV (redcronicas.minsal.cl). Mientras no esté
+ * confirmado, esta lista NO se muestra al paciente ni se cita como cifra.
+ */
+export interface EntradaPSCV {
+  /** Clave estable. Para las activas coincide con la `Condicion`. */
+  clave: string;
+  /** Nombre como lo escribe el programa. */
+  etiqueta: string;
+  /**
+   * `true` solo si tiene contenido de cuidados escrito y con fuente.
+   * Una condición declarada pero sin contenido NO es navegable: mostrar una
+   * pantalla vacía o genérica sería peor que no tenerla.
+   */
+  activa: boolean;
+}
+
+export const CATALOGO_PSCV: readonly EntradaPSCV[] = [
+  { clave: 'hipertension', etiqueta: 'Hipertensión arterial', activa: true },
+  { clave: 'diabetes', etiqueta: 'Diabetes mellitus tipo 2', activa: true },
+  { clave: 'insuficiencia-cardiaca', etiqueta: 'Insuficiencia cardiaca', activa: false },
+  { clave: 'dislipidemia', etiqueta: 'Dislipidemia', activa: false },
+  { clave: 'tabaquismo', etiqueta: 'Tabaquismo ≥ 55 años', activa: false },
+  { clave: 'iam', etiqueta: 'Antecedentes de infarto agudo al miocardio (IAM)', activa: false },
+  { clave: 'acv', etiqueta: 'Antecedentes de ataque cerebrovascular (ACV)', activa: false },
+  {
+    clave: 'otras-ecv',
+    etiqueta: 'Antecedentes de otras enfermedades cardiovasculares (excepto IAM y ACV)',
+    activa: false,
+  },
+  { clave: 'erc', etiqueta: 'Enfermedad renal crónica', activa: false },
+] as const;
+
+/** Cuántas del programa cubrimos hoy. Para el pitch: "2 de 8". */
+export const COBERTURA_PSCV = {
+  cubiertas: CATALOGO_PSCV.filter((entrada) => entrada.activa).length,
+  total: CATALOGO_PSCV.length,
+} as const;
+
+/* -------------------------------------------------------------------------
    Tipo y etiquetas
    ---------------------------------------------------------------------- */
 
+/**
+ * Las condiciones que el producto SIRVE HOY — no las que existen.
+ *
+ * ⚠️ Este tipo se ensancha SOLO cuando la condición ya tiene sus 5 bloques de
+ * cuidados escritos y con fuente. Es a propósito: como todo el contenido vive
+ * en `Record<Condicion, …>`, el compilador no deja agregar una condición y
+ * olvidarse del contenido. Ensanchar esto antes de tener el contenido rompe
+ * la compilación, y así tiene que ser.
+ *
+ * El universo completo está en CATALOGO_PSCV, arriba.
+ */
 export type Condicion = 'diabetes' | 'hipertension';
 
 /** Las dos condiciones del MVP, en el orden en que aparecen en la landing. */
