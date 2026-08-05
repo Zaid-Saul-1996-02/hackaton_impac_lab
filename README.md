@@ -170,9 +170,14 @@ cd hackaton_impac_lab
 
 ```
 .
-├── README.md      # Este archivo: desafío, tesis y alcance
-├── CLAUDE.md      # Convenciones para trabajar con Claude Code en el repo
-└── AGENTS.md      # Arquitectura multi-agente de la solución
+├── README.md                  # Este archivo: desafío, tesis y alcance
+├── CLAUDE.md                  # Convenciones para trabajar con Claude Code en el repo
+├── AGENTS.md                  # Arquitectura multi-agente de la solución
+└── docs/
+    ├── viaje-usuario.md       # Recorrido del paciente desde el diagnóstico
+    ├── flujo-usuario.md       # Estados, transiciones y pantallas
+    ├── catalogo-apoyos.md     # Catálogo de beneficios (semilla, por verificar)
+    └── brief-diseno.md        # Brief para solicitar 3 propuestas de diseño
 ```
 
 ## Equipo
